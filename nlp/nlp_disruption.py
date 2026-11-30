@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import argparse
 import hashlib
 import json
 import unicodedata
@@ -55,6 +56,9 @@ token_matcher.add("FACILITY_SHUTDOWN", [
     [{"LEMMA": {"IN": ["close", "shutdown", "halt", "suspend"]}}, {"IS_ALPHA": True, "OP": "*"}, {"LEMMA": {"IN": ["factory", "plant", "warehouse", "facility", "production"]}}],
     [{"LOWER": {"IN": ["closed", "halted", "suspended", "shuttered"]}}, {"IS_ALPHA": True, "OP": "*"}, {"LOWER": {"IN": ["factory", "factories", "plant", "plants", "warehouse", "warehouses", "facility", "facilities", "production"]}}],
     [{"LEMMA": {"IN": ["factory", "plant", "warehouse", "facility"]}}, {"IS_ALPHA": True, "OP": "*"}, {"LEMMA": {"IN": ["closure", "close", "shutdown", "halt"]}}]
+])
+token_matcher.add("LABOR_STRIKE", [
+    [{"LEMMA": {"IN": ["worker", "staff", "union", "driver", "workforce"]}}, {"IS_ALPHA": True, "OP": "*"}, {"LEMMA": {"IN": ["strike", "walkout", "protest", "cut", "layoff"]}}]
 ])
 
 CATEGORY_WEIGHTS = {
@@ -211,13 +215,17 @@ def analyze_disruption_headline(text):
     }
 
 
-def get_disruption_report(queries=None, limit=5):
+def get_disruption_report(queries=None, limit=5, min_severity=None):
     """Builds a structured JSON-serializable disruption report for backend API integration."""
     articles = fetch_supply_chain_news(queries=queries, limit=limit)
     events = []
+    severity_rank = {"LOW": 1, "MEDIUM": 2, "HIGH": 3}
+    min_rank = severity_rank.get(min_severity.upper(), 1) if min_severity else 1
 
     for item in articles:
         analysis = analyze_disruption_headline(item["title"])
+        if severity_rank.get(analysis["severity"]["level"], 1) < min_rank:
+            continue
         article_id = hashlib.sha256(item["title"].encode("utf-8")).hexdigest()[:12]
         events.append({
             "id": article_id,
@@ -241,8 +249,18 @@ def get_disruption_report(queries=None, limit=5):
     }
 
 
+def parse_cli_args():
+    """Parses command-line options for report limit, severity filtering, and output destination."""
+    parser = argparse.ArgumentParser(description="Supply Chain Disruption NLP Monitoring Engine")
+    parser.add_argument("--limit", type=int, default=5, help="Maximum number of headlines to analyze")
+    parser.add_argument("--min-severity", choices=["LOW", "MEDIUM", "HIGH"], default=None, help="Filter minimum severity")
+    parser.add_argument("--output", type=str, default="nlp/sample_output.json", help="Output JSON file path")
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    report = get_disruption_report(limit=5)
+    args = parse_cli_args()
+    report = get_disruption_report(limit=args.limit, min_severity=args.min_severity)
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    with open("nlp/sample_output.json", "w", encoding="utf-8") as f:
+    with open(args.output, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
