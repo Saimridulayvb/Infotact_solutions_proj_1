@@ -14,7 +14,19 @@ nlp = spacy.load("en_core_web_sm")
 ruler = nlp.add_pipe("entity_ruler", before="ner")
 ruler.add_patterns([
     {"label": "GPE", "pattern": [{"LOWER": {"IN": ["chinese", "philippine", "egyptian", "russian", "indian", "american"]}}]},
-    {"label": "ORG", "pattern": [{"LOWER": {"IN": ["nvidia", "walmart", "amazon", "dhl", "maersk", "tsmc", "pepsico", "usps"]}}]}
+    {"label": "ORG", "pattern": [{"LOWER": {"IN": [
+        "nvidia", "walmart", "amazon", "dhl", "maersk", "tsmc", "pepsico", "usps",
+        "msc", "cosco", "fedex", "ups", "cma", "evergreen", "one", "zim"
+    ]}}]},
+    {"label": "ORG", "pattern": "Hapag-Lloyd"},
+    {"label": "ORG", "pattern": "CMA CGM"},
+    {"label": "LOC", "pattern": "Red Sea"},
+    {"label": "LOC", "pattern": "Suez Canal"},
+    {"label": "LOC", "pattern": "Panama Canal"},
+    {"label": "LOC", "pattern": "Strait of Hormuz"},
+    {"label": "LOC", "pattern": "Strait of Malacca"},
+    {"label": "LOC", "pattern": "Taiwan Strait"},
+    {"label": "LOC", "pattern": "Bab el-Mandeb"}
 ])
 
 IGNORED_LOCATIONS = {"ai", "q1", "q2", "q3", "q4"}
