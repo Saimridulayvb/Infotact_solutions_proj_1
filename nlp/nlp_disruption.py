@@ -255,6 +255,7 @@ def get_disruption_report(queries=None, limit=5, min_severity=None):
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "queries_used": [queries] if isinstance(queries, str) else (queries or DEFAULT_QUERIES),
         "total_events": len(events),
         "high_severity_count": sum(1 for e in events if e["severity"]["level"] == "HIGH"),
         "events": events
@@ -262,8 +263,9 @@ def get_disruption_report(queries=None, limit=5, min_severity=None):
 
 
 def parse_cli_args():
-    """Parses command-line options for report limit, severity filtering, and output destination."""
+    """Parses command-line options for custom queries, limit, severity filtering, and output path."""
     parser = argparse.ArgumentParser(description="Supply Chain Disruption NLP Monitoring Engine")
+    parser.add_argument("--query", action="append", default=None, help="Custom search query (repeatable)")
     parser.add_argument("--limit", type=int, default=5, help="Maximum number of headlines to analyze")
     parser.add_argument("--min-severity", choices=["LOW", "MEDIUM", "HIGH"], default=None, help="Filter minimum severity")
     parser.add_argument("--output", type=str, default="nlp/sample_output.json", help="Output JSON file path")
@@ -272,7 +274,7 @@ def parse_cli_args():
 
 if __name__ == "__main__":
     args = parse_cli_args()
-    report = get_disruption_report(limit=args.limit, min_severity=args.min_severity)
+    report = get_disruption_report(queries=args.query, limit=args.limit, min_severity=args.min_severity)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
