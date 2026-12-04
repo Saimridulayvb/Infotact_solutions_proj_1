@@ -227,6 +227,52 @@ def analyze_disruption_headline(text):
     }
 
 
+def build_graph_payload(events):
+    """Converts disruption events into Neo4j/GNN-compatible node and edge lists."""
+    nodes = {}
+    edges = []
+
+    for event in events:
+        event_node_id = f"event:{event['id']}"
+        nodes[event_node_id] = {
+            "id": event_node_id,
+            "label": "DisruptionEvent",
+            "title": event["title"],
+            "event_types": event["event_types"],
+            "severity_score": event["severity"]["score"],
+            "severity_level": event["severity"]["level"],
+        }
+
+        for org in event["organizations"]:
+            org_node_id = f"org:{org.lower().replace(' ', '_')}"
+            if org_node_id not in nodes:
+                nodes[org_node_id] = {"id": org_node_id, "label": "Organization", "name": org}
+            edges.append({
+                "source": event_node_id,
+                "target": org_node_id,
+                "relation": "AFFECTS_ORG",
+                "weight": event["severity"]["score"],
+            })
+
+        for loc in event["locations"]:
+            loc_node_id = f"loc:{loc.lower().replace(' ', '_')}"
+            if loc_node_id not in nodes:
+                nodes[loc_node_id] = {"id": loc_node_id, "label": "Location", "name": loc}
+            edges.append({
+                "source": event_node_id,
+                "target": loc_node_id,
+                "relation": "OCCURRED_AT",
+                "weight": event["severity"]["score"],
+            })
+
+    return {
+        "node_count": len(nodes),
+        "edge_count": len(edges),
+        "nodes": list(nodes.values()),
+        "edges": edges,
+    }
+
+
 def get_disruption_report(queries=None, limit=5, min_severity=None):
     """Builds a structured JSON-serializable disruption report for backend API integration."""
     articles = fetch_supply_chain_news(queries=queries, limit=limit)
@@ -258,7 +304,8 @@ def get_disruption_report(queries=None, limit=5, min_severity=None):
         "queries_used": [queries] if isinstance(queries, str) else (queries or DEFAULT_QUERIES),
         "total_events": len(events),
         "high_severity_count": sum(1 for e in events if e["severity"]["level"] == "HIGH"),
-        "events": events
+        "events": events,
+        "graph_payload": build_graph_payload(events),
     }
 
 
