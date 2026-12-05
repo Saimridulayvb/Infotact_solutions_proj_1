@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 from nlp_disruption import (
     analyze_disruption_headline,
+    build_graph_payload,
     clean_headline,
     deduplicate_articles,
     get_disruption_report,
@@ -68,8 +69,35 @@ class TestNLPDisruption(unittest.TestCase):
         self.assertEqual(high_res["severity"]["level"], "HIGH")
         self.assertGreaterEqual(high_res["severity"]["score"], 7)
 
+    def test_build_graph_payload_nodes_and_edges(self):
+        sample_events = [
+            {
+                "id": "abc123def456",
+                "title": "Maersk halts Red Sea transit due to blockade",
+                "event_types": ["GEOPOLITICAL_TRADE"],
+                "organizations": ["Maersk"],
+                "locations": ["Red Sea"],
+                "severity": {"score": 8, "level": "HIGH"},
+            },
+            {
+                "id": "789ghi012jkl",
+                "title": "Maersk faces port congestion in Suez Canal",
+                "event_types": ["PORT_CONGESTION"],
+                "organizations": ["Maersk"],
+                "locations": ["Suez Canal"],
+                "severity": {"score": 6, "level": "MEDIUM"},
+            },
+        ]
+        graph = build_graph_payload(sample_events)
+        # 2 events + 1 deduplicated org (Maersk) + 2 locations (Red Sea, Suez Canal) = 5 nodes
+        self.assertEqual(graph["node_count"], 5)
+        # 2 AFFECTS_ORG edges + 2 OCCURRED_AT edges = 4 edges
+        self.assertEqual(graph["edge_count"], 4)
+        relations = {edge["relation"] for edge in graph["edges"]}
+        self.assertEqual(relations, {"AFFECTS_ORG", "OCCURRED_AT"})
+
     @patch("nlp_disruption.fetch_supply_chain_news")
-    def test_report_min_severity_filtering(self, mock_fetch):
+    def test_report_min_severity_and_custom_queries(self, mock_fetch):
         mock_fetch.return_value = [
             {
                 "title": "Logistics firms review annual inventory budgets",
@@ -84,10 +112,14 @@ class TestNLPDisruption(unittest.TestCase):
                 "link": "",
             },
         ]
-        report = get_disruption_report(limit=5, min_severity="HIGH")
+        custom_queries = ["Red Sea blockade"]
+        report = get_disruption_report(queries=custom_queries, limit=5, min_severity="HIGH")
+        self.assertEqual(report["queries_used"], custom_queries)
         self.assertEqual(report["total_events"], 1)
         self.assertEqual(report["high_severity_count"], 1)
         self.assertEqual(len(report["events"][0]["id"]), 12)
+        self.assertEqual(report["graph_payload"]["node_count"], 3)
+        self.assertEqual(report["graph_payload"]["edge_count"], 2)
 
 
 if __name__ == "__main__":
