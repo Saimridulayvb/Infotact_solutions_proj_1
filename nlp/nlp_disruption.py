@@ -1,3 +1,4 @@
+from collections import Counter
 from datetime import datetime, timezone
 import argparse
 import hashlib
@@ -227,6 +228,32 @@ def analyze_disruption_headline(text):
     }
 
 
+def summarize_disruption_trends(events):
+    """Aggregates category frequencies, top affected entities, and average severity for dashboard KPIs."""
+    category_counts = Counter()
+    org_counts = Counter()
+    loc_counts = Counter()
+    total_score = 0
+
+    for event in events:
+        total_score += event["severity"]["score"]
+        for evt_type in event["event_types"]:
+            category_counts[evt_type] += 1
+        for org in event["organizations"]:
+            org_counts[org] += 1
+        for loc in event["locations"]:
+            loc_counts[loc] += 1
+
+    avg_severity = round(total_score / len(events), 2) if events else 0.0
+
+    return {
+        "average_severity_score": avg_severity,
+        "category_breakdown": dict(category_counts),
+        "top_organizations": [{"name": name, "count": count} for name, count in org_counts.most_common(5)],
+        "top_locations": [{"name": name, "count": count} for name, count in loc_counts.most_common(5)],
+    }
+
+
 def build_graph_payload(events):
     """Converts disruption events into Neo4j/GNN-compatible node and edge lists."""
     nodes = {}
@@ -304,6 +331,7 @@ def get_disruption_report(queries=None, limit=5, min_severity=None):
         "queries_used": [queries] if isinstance(queries, str) else (queries or DEFAULT_QUERIES),
         "total_events": len(events),
         "high_severity_count": sum(1 for e in events if e["severity"]["level"] == "HIGH"),
+        "analytics_summary": summarize_disruption_trends(events),
         "events": events,
         "graph_payload": build_graph_payload(events),
     }
