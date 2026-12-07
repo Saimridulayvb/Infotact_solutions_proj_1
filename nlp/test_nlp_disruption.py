@@ -7,6 +7,7 @@ from nlp_disruption import (
     deduplicate_articles,
     get_disruption_report,
     normalize_text,
+    summarize_disruption_trends,
 )
 
 
@@ -89,12 +90,36 @@ class TestNLPDisruption(unittest.TestCase):
             },
         ]
         graph = build_graph_payload(sample_events)
-        # 2 events + 1 deduplicated org (Maersk) + 2 locations (Red Sea, Suez Canal) = 5 nodes
         self.assertEqual(graph["node_count"], 5)
-        # 2 AFFECTS_ORG edges + 2 OCCURRED_AT edges = 4 edges
         self.assertEqual(graph["edge_count"], 4)
         relations = {edge["relation"] for edge in graph["edges"]}
         self.assertEqual(relations, {"AFFECTS_ORG", "OCCURRED_AT"})
+
+    def test_summarize_disruption_trends(self):
+        empty_summary = summarize_disruption_trends([])
+        self.assertEqual(empty_summary["average_severity_score"], 0.0)
+        self.assertEqual(empty_summary["category_breakdown"], {})
+
+        sample_events = [
+            {
+                "event_types": ["GEOPOLITICAL_TRADE", "PORT_CONGESTION"],
+                "organizations": ["Maersk"],
+                "locations": ["Red Sea"],
+                "severity": {"score": 9, "level": "HIGH"},
+            },
+            {
+                "event_types": ["PORT_CONGESTION"],
+                "organizations": ["Maersk", "DHL"],
+                "locations": ["Red Sea", "Suez Canal"],
+                "severity": {"score": 7, "level": "HIGH"},
+            },
+        ]
+        summary = summarize_disruption_trends(sample_events)
+        self.assertEqual(summary["average_severity_score"], 8.0)
+        self.assertEqual(summary["category_breakdown"]["PORT_CONGESTION"], 2)
+        self.assertEqual(summary["category_breakdown"]["GEOPOLITICAL_TRADE"], 1)
+        self.assertEqual(summary["top_organizations"][0], {"name": "Maersk", "count": 2})
+        self.assertEqual(summary["top_locations"][0], {"name": "Red Sea", "count": 2})
 
     @patch("nlp_disruption.fetch_supply_chain_news")
     def test_report_min_severity_and_custom_queries(self, mock_fetch):
@@ -117,6 +142,7 @@ class TestNLPDisruption(unittest.TestCase):
         self.assertEqual(report["queries_used"], custom_queries)
         self.assertEqual(report["total_events"], 1)
         self.assertEqual(report["high_severity_count"], 1)
+        self.assertEqual(report["analytics_summary"]["average_severity_score"], 7.0)
         self.assertEqual(len(report["events"][0]["id"]), 12)
         self.assertEqual(report["graph_payload"]["node_count"], 3)
         self.assertEqual(report["graph_payload"]["edge_count"], 2)
