@@ -1,0 +1,67 @@
+{
+  "seed": 42,
+  "num_scenarios": 90,
+  "split_counts": {
+    "train": 62,
+    "val": 13,
+    "test": 15
+  },
+  "graph_counts": {
+    "providers": 396,
+    "inputs": 126,
+    "stages": 3,
+    "total_nodes": 525,
+    "provides_raw": 1279,
+    "goes_into": 52,
+    "is_type_of": 87,
+    "in_stage": 11,
+    "total_raw_relationships": 1429,
+    "directed_graph_edges": 1429,
+    "bidirectional_mp_edges": 2858
+  },
+  "recommended_model": "gat",
+  "models": {
+    "gcn": {
+      "test_metrics": {
+        "loss": 0.03504,
+        "risk_rmse": 0.03824,
+        "risk_mae": 0.01532,
+        "risk_r2": 0.8452,
+        "delay_rmse": 1.21,
+        "delay_mae": 0.3657,
+        "delay_r2": 0.80721,
+        "horizon_risk_mae": 0.01054,
+        "horizon_delay_mae": 0.1983,
+        "high_risk_auroc": 0.99818,
+        "high_risk_f1": 0.76503
+      },
+      "final_epoch": {
+        "epoch": 45,
+        "train_loss": 0.04484,
+        "val_loss": 0.04937,
+        "val_risk_rmse": 0.0443
+      }
+    },
+    "gat": {
+      "test_metrics": {
+        "loss": 0.0282,
+        "risk_rmse": 0.02781,
+        "risk_mae": 0.00923,
+        "risk_r2": 0.9181,
+        "delay_rmse": 1.0104,
+        "delay_mae": 0.2611,
+        "delay_r2": 0.86556,
+        "horizon_risk_mae": 0.00724,
+        "horizon_delay_mae": 0.1434,
+        "high_risk_auroc": 0.99874,
+        "high_risk_f1": 0.82162
+      },
+      "final_epoch": {
+        "epoch": 45,
+        "train_loss": 0.04195,
+        "val_loss": 0.04963,
+        "val_risk_rmse": 0.04538
+      }
+    }
+  }
+}
