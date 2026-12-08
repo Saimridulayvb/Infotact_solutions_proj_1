@@ -36,12 +36,18 @@ class _PredictionHeads(nn.Module):
 
     def forward(self, h: torch.Tensor) -> Dict[str, torch.Tensor]:
         risk_logits = self.risk_head(h).squeeze(-1)
+        risk_score = torch.sigmoid(risk_logits)
         delay_days = F.softplus(self.delay_head(h).squeeze(-1))
-        horizon_risks = torch.sigmoid(self.horizon_risk_head(h))
-        horizon_delays = F.softplus(self.horizon_delay_head(h))
+
+        # Cumulative survival fractions guarantee monotonic 30 >= 60 >= 90 day recovery
+        risk_retention = torch.cumprod(torch.sigmoid(self.horizon_risk_head(h)), dim=-1)
+        delay_retention = torch.cumprod(torch.sigmoid(self.horizon_delay_head(h)), dim=-1)
+
+        horizon_risks = risk_score.unsqueeze(-1) * risk_retention
+        horizon_delays = delay_days.unsqueeze(-1) * delay_retention
         return {
             "risk_logits": risk_logits,
-            "risk_score": torch.sigmoid(risk_logits),
+            "risk_score": risk_score,
             "delay_days": delay_days,
             "horizon_risks": horizon_risks,
             "horizon_delays": horizon_delays,

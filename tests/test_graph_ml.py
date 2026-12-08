@@ -152,6 +152,12 @@ def test_end_to_end_training_inference_what_if_and_exports(tmp_path: Path):
     horizons_df = pd.read_csv(horizons_csv)
     assert list(horizons_df["horizon_days"]) == [30, 60, 90]
 
+    # Verify monotonic 30/60/90-day recovery trajectories per node
+    assert (nodes_df["day_30_risk"] >= nodes_df["day_60_risk"]).all()
+    assert (nodes_df["day_60_risk"] >= nodes_df["day_90_risk"]).all()
+    assert (nodes_df["day_30_delay_days"] >= nodes_df["day_60_delay_days"]).all()
+    assert (nodes_df["day_60_delay_days"] >= nodes_df["day_90_delay_days"]).all()
+
     # What-if counterfactual simulation
     what_if_res = simulate_what_if(
         what_if_overrides={"provider_ids": ["P105"], "severity_override": 9.0},
