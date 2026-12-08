@@ -1,5 +1,6 @@
 from collections import Counter
 from datetime import datetime, timezone
+from pathlib import Path
 import argparse
 import hashlib
 import json
@@ -128,15 +129,22 @@ def deduplicate_articles(articles):
 
 def fetch_supply_chain_news(queries=None, limit=7):
     """Aggregates supply-chain headlines across multiple queries and RSS sources with error handling."""
+    if limit < 1:
+        raise ValueError("limit must be at least 1")
+
     if isinstance(queries, str):
         queries = [queries]
     elif not queries:
         queries = DEFAULT_QUERIES
 
+    cleaned_queries = [q.strip() for q in queries if q and q.strip()]
+    if not cleaned_queries:
+        raise ValueError("queries must contain at least one non-empty search string")
+
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
     articles = []
 
-    for query in queries:
+    for query in cleaned_queries:
         formatted_query = query.replace(" ", "+")
         for source_name, url_template in RSS_SOURCES:
             if len(articles) >= limit * 2:
@@ -337,19 +345,33 @@ def get_disruption_report(queries=None, limit=5, min_severity=None):
     }
 
 
-def parse_cli_args():
-    """Parses command-line options for custom queries, limit, severity filtering, and output path."""
+def save_report_json(report, output_path):
+    """Safely creates parent directories if needed and writes the disruption report to JSON."""
+    target = Path(output_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)
+    return str(target)
+
+
+def parse_cli_args(argv=None):
+    """Parses and validates command-line options for queries, limit, severity, and output path."""
     parser = argparse.ArgumentParser(description="Supply Chain Disruption NLP Monitoring Engine")
     parser.add_argument("--query", action="append", default=None, help="Custom search query (repeatable)")
     parser.add_argument("--limit", type=int, default=5, help="Maximum number of headlines to analyze")
     parser.add_argument("--min-severity", choices=["LOW", "MEDIUM", "HIGH"], default=None, help="Filter minimum severity")
     parser.add_argument("--output", type=str, default="nlp/sample_output.json", help="Output JSON file path")
-    return parser.parse_args()
+    args = parser.parse_args(argv)
+
+    if args.limit < 1 or args.limit > 50:
+        parser.error("--limit must be between 1 and 50")
+    if args.query and any(not q.strip() for q in args.query):
+        parser.error("--query cannot be empty")
+    return args
 
 
 if __name__ == "__main__":
-    args = parse_cli_args()
-    report = get_disruption_report(queries=args.query, limit=args.limit, min_severity=args.min_severity)
+    cli_args = parse_cli_args()
+    report = get_disruption_report(queries=cli_args.query, limit=cli_args.limit, min_severity=cli_args.min_severity)
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    with open(args.output, "w", encoding="utf-8") as f:
-        json.dump(report, f, indent=2, ensure_ascii=False)
+    save_report_json(report, cli_args.output)
