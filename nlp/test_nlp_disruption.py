@@ -1,3 +1,6 @@
+from pathlib import Path
+import json
+import tempfile
 import unittest
 from unittest.mock import patch
 from nlp_disruption import (
@@ -5,8 +8,11 @@ from nlp_disruption import (
     build_graph_payload,
     clean_headline,
     deduplicate_articles,
+    fetch_supply_chain_news,
     get_disruption_report,
     normalize_text,
+    parse_cli_args,
+    save_report_json,
     summarize_disruption_trends,
 )
 
@@ -120,6 +126,28 @@ class TestNLPDisruption(unittest.TestCase):
         self.assertEqual(summary["category_breakdown"]["GEOPOLITICAL_TRADE"], 1)
         self.assertEqual(summary["top_organizations"][0], {"name": "Maersk", "count": 2})
         self.assertEqual(summary["top_locations"][0], {"name": "Red Sea", "count": 2})
+
+    def test_cli_validation_and_save_report_json(self):
+        args = parse_cli_args(["--query", "Red Sea", "--limit", "10", "--min-severity", "HIGH", "--output", "out/res.json"])
+        self.assertEqual(args.query, ["Red Sea"])
+        self.assertEqual(args.limit, 10)
+        self.assertEqual(args.min_severity, "HIGH")
+
+        with self.assertRaises(SystemExit):
+            parse_cli_args(["--limit", "0"])
+
+        with self.assertRaises(SystemExit):
+            parse_cli_args(["--query", "   "])
+
+        with self.assertRaises(ValueError):
+            fetch_supply_chain_news(limit=0)
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            nested_path = Path(tmp_dir) / "nested" / "report.json"
+            saved_path = save_report_json({"total_events": 1}, str(nested_path))
+            self.assertTrue(Path(saved_path).exists())
+            with open(saved_path, encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["total_events"], 1)
 
     @patch("nlp_disruption.fetch_supply_chain_news")
     def test_report_min_severity_and_custom_queries(self, mock_fetch):
