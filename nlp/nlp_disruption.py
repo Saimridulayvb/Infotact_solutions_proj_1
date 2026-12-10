@@ -85,6 +85,13 @@ CATEGORY_WEIGHTS = {
 
 HIGH_IMPACT_LEMMAS = {"halt", "shutdown", "closure", "blockade", "ban", "crisis", "severe", "indefinite", "suspend", "outbreak"}
 
+SECTOR_KEYWORDS = {
+    "MARITIME_FREIGHT": {"port", "ports", "vessel", "vessels", "canal", "strait", "sea", "cargo", "shipping", "freight", "maersk", "hapag-lloyd"},
+    "SEMICONDUCTORS_ELECTRONICS": {"semiconductor", "chip", "chips", "wafer", "tsmc", "nvidia", "electronics", "foundry"},
+    "AUTOMOTIVE_MANUFACTURING": {"auto", "automotive", "vehicle", "ev", "battery", "plant", "factory", "assembly"},
+    "RETAIL_CONSUMER_GOODS": {"retail", "warehouse", "fulfillment", "amazon", "walmart", "pepsico", "parcel", "delivery"}
+}
+
 RSS_SOURCES = [
     ("Supply Chain Dive", "https://www.supplychaindive.com/feeds/news/"),
     ("FreightWaves", "https://www.freightwaves.com/feed"),
@@ -179,6 +186,18 @@ def fetch_supply_chain_news(queries=None, limit=7):
     return deduplicate_articles(articles)[:limit]
 
 
+def detect_affected_sectors(text, event_types):
+    """Identifies downstream industry sectors impacted by a disruption headline."""
+    tokens = {tok.strip(".,:;!?()[]{}\"'").lower() for tok in text.split()}
+    sectors = [
+        sector for sector, keywords in SECTOR_KEYWORDS.items()
+        if tokens & keywords
+    ]
+    if "PORT_CONGESTION" in event_types and "MARITIME_FREIGHT" not in sectors:
+        sectors.append("MARITIME_FREIGHT")
+    return sectors or ["GENERAL_LOGISTICS"]
+
+
 def calculate_severity(doc, event_types, organizations, locations):
     """Computes a 1-10 severity score and risk level (LOW, MEDIUM, HIGH) from NLP signals."""
     score = sum(CATEGORY_WEIGHTS.get(evt, 1) for evt in event_types)
@@ -202,7 +221,7 @@ def calculate_severity(doc, event_types, organizations, locations):
 
 
 def analyze_disruption_headline(text):
-    """Extracts entities, classifies disruption events via phrase + lemma matching, and scores severity."""
+    """Extracts entities, classifies disruption events, tags sectors, and scores severity."""
     doc = nlp(text)
 
     organizations = []
@@ -227,11 +246,13 @@ def analyze_disruption_headline(text):
         event_types.append("GENERAL_DISRUPTION")
 
     severity = calculate_severity(doc, event_types, organizations, locations)
+    affected_sectors = detect_affected_sectors(text, event_types)
 
     return {
         "organizations": organizations,
         "locations": locations,
         "event_types": event_types,
+        "affected_sectors": affected_sectors,
         "severity": severity
     }
 
@@ -274,6 +295,7 @@ def build_graph_payload(events):
             "label": "DisruptionEvent",
             "title": event["title"],
             "event_types": event["event_types"],
+            "affected_sectors": event.get("affected_sectors", ["GENERAL_LOGISTICS"]),
             "severity_score": event["severity"]["score"],
             "severity_level": event["severity"]["level"],
         }
@@ -327,6 +349,7 @@ def get_disruption_report(queries=None, limit=5, min_severity=None):
             "published": item["published"],
             "link": item["link"],
             "event_types": analysis["event_types"],
+            "affected_sectors": analysis["affected_sectors"],
             "organizations": analysis["organizations"],
             "locations": analysis["locations"],
             "severity": analysis["severity"]
