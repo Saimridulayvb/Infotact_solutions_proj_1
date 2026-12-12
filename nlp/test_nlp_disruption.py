@@ -8,6 +8,7 @@ from nlp_disruption import (
     build_graph_payload,
     clean_headline,
     deduplicate_articles,
+    detect_affected_sectors,
     fetch_supply_chain_news,
     get_disruption_report,
     normalize_text,
@@ -53,7 +54,24 @@ class TestNLPDisruption(unittest.TestCase):
         self.assertIn("Red Sea", result["locations"])
         self.assertIn("Suez Canal", result["locations"])
         self.assertIn("GEOPOLITICAL_TRADE", result["event_types"])
+        self.assertIn("MARITIME_FREIGHT", result["affected_sectors"])
         self.assertEqual(result["severity"]["level"], "HIGH")
+
+    def test_detect_affected_sectors(self):
+        chip_sectors = detect_affected_sectors(
+            "TSMC wafer foundry slows semiconductor output", ["FACILITY_SHUTDOWN"]
+        )
+        self.assertIn("SEMICONDUCTORS_ELECTRONICS", chip_sectors)
+
+        retail_sectors = detect_affected_sectors(
+            "Amazon fulfillment warehouse workers walk out", ["LABOR_STRIKE"]
+        )
+        self.assertIn("RETAIL_CONSUMER_GOODS", retail_sectors)
+
+        fallback_sectors = detect_affected_sectors(
+            "Regional logistics update issued today", ["GENERAL_DISRUPTION"]
+        )
+        self.assertEqual(fallback_sectors, ["GENERAL_LOGISTICS"])
 
     def test_phrase_and_lemma_event_classification(self):
         port_res = analyze_disruption_headline("Congested ports delay cargo vessels across Europe")
@@ -64,6 +82,7 @@ class TestNLPDisruption(unittest.TestCase):
 
         trade_res = analyze_disruption_headline("New export ban disrupts semiconductor supply")
         self.assertIn("GEOPOLITICAL_TRADE", trade_res["event_types"])
+        self.assertIn("SEMICONDUCTORS_ELECTRONICS", trade_res["affected_sectors"])
 
     def test_severity_scoring_levels(self):
         low_res = analyze_disruption_headline("Logistics firms review annual inventory budgets")
@@ -82,6 +101,7 @@ class TestNLPDisruption(unittest.TestCase):
                 "id": "abc123def456",
                 "title": "Maersk halts Red Sea transit due to blockade",
                 "event_types": ["GEOPOLITICAL_TRADE"],
+                "affected_sectors": ["MARITIME_FREIGHT"],
                 "organizations": ["Maersk"],
                 "locations": ["Red Sea"],
                 "severity": {"score": 8, "level": "HIGH"},
@@ -90,6 +110,7 @@ class TestNLPDisruption(unittest.TestCase):
                 "id": "789ghi012jkl",
                 "title": "Maersk faces port congestion in Suez Canal",
                 "event_types": ["PORT_CONGESTION"],
+                "affected_sectors": ["MARITIME_FREIGHT"],
                 "organizations": ["Maersk"],
                 "locations": ["Suez Canal"],
                 "severity": {"score": 6, "level": "MEDIUM"},
@@ -98,6 +119,8 @@ class TestNLPDisruption(unittest.TestCase):
         graph = build_graph_payload(sample_events)
         self.assertEqual(graph["node_count"], 5)
         self.assertEqual(graph["edge_count"], 4)
+        event_nodes = [n for n in graph["nodes"] if n["label"] == "DisruptionEvent"]
+        self.assertEqual(event_nodes[0]["affected_sectors"], ["MARITIME_FREIGHT"])
         relations = {edge["relation"] for edge in graph["edges"]}
         self.assertEqual(relations, {"AFFECTS_ORG", "OCCURRED_AT"})
 
@@ -171,6 +194,7 @@ class TestNLPDisruption(unittest.TestCase):
         self.assertEqual(report["total_events"], 1)
         self.assertEqual(report["high_severity_count"], 1)
         self.assertEqual(report["analytics_summary"]["average_severity_score"], 7.0)
+        self.assertIn("MARITIME_FREIGHT", report["events"][0]["affected_sectors"])
         self.assertEqual(len(report["events"][0]["id"]), 12)
         self.assertEqual(report["graph_payload"]["node_count"], 3)
         self.assertEqual(report["graph_payload"]["edge_count"], 2)
