@@ -37,9 +37,11 @@ def test_pipeline_integration(tmp_path: Path):
     assert (graph_dir / "companies_nodes.csv").exists()
     assert (graph_dir / "supplies_edges.csv").exists()
 
-def test_cli_execution():
+def test_cli_execution(tmp_path: Path):
     root = Path(__file__).parent.parent
-    cmd = [sys.executable, str(root / "scripts" / "run_pipeline.py"), "preprocess"]
+    out_dir = tmp_path / "processed"
+    cmd = [sys.executable, str(root / "scripts" / "run_pipeline.py"), "preprocess", "--output-dir", str(out_dir)]
     res = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
     assert res.returncode == 0
     assert "Preprocessed datasets" in res.stdout
+    assert (out_dir / "selected_companies.csv").exists()

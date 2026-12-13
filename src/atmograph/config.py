@@ -37,7 +37,7 @@ class Neo4jSettings(BaseModel):
     uri: str = "bolt://localhost:7687"
     username: str = "neo4j"
     password: Optional[str] = None
-    database: str = "neo4j"
+    database: str = "atmograph-semiconductor"
     batch_size: int = 500
     connection_timeout: int = 30
     max_retry_attempts: int = 3
@@ -54,13 +54,12 @@ class Config(BaseModel):
     logging: LoggingSettings = Field(default_factory=LoggingSettings)
 
     def get_cache_dir(self) -> Path:
+        """Return the temporary cache directory for intermediate processing."""
+        return self.paths.data_dir / ".cache"
+
     def validate_timeouts(self) -> bool:
         """Validate that all configured network timeouts are positive integers."""
         return self.neo4j.connection_timeout > 0 and self.neo4j.max_retry_attempts >= 0
-
-
-        """Return the temporary cache directory for intermediate processing."""
-        return self.paths.data_dir / ".cache"
 
 
     @classmethod

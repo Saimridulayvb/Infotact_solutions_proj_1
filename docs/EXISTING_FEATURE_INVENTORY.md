@@ -1,34 +1,25 @@
-# AtmoGraph — Existing Feature Inventory (All Branches)
+# AtmoGraph — Existing Feature Inventory (`Subramani` Branch Post-P0 Audit)
 
 Classification Legend:
-- **Implemented and tested**: Working code covered by passing automated `pytest`/`unittest` tests on `Subramani`.
-- **Implemented but not tested**: Working script/module present (on `Subramani` or teammate branch) without automated unit/API tests.
-- **Partially implemented**: Core structures exist, but missing full integration, persistence, or target scope.
-- **Broken**: Fails under current environment due to missing files/dependencies.
-- **Missing**: Not implemented anywhere in the repository.
-- **Experimental**: Prototype ML/GNN trained on synthetic labels; not clinically/empirically validated on real disruptions.
+- **Implemented and tested**: Working code verified by passing automated `pytest` suites on `Subramani`.
+- **Implemented but not tested**: Working script/module present without direct automated unit tests.
+- **Partially implemented**: Core foundation exists; requires production hardening or extended endpoints.
+- **Missing**: Scheduled for implementation in Phases B, C, and D.
 
 | Domain / Feature | Source Location | Classification | Technical Details |
 | :--- | :--- | :--- | :--- |
-| **Config & Logging** | `src/atmograph/config.py`, `logger.py` | **Implemented and tested** | Pydantic config loader (`YAML` + env vars), custom exceptions, dynamic log levels. |
-| **CSV Loaders & Bundle** | `src/atmograph/loaders/*` | **Implemented and tested** | `ProviderLoader`, `ProvisionLoader`, `InputLoader`, `StageLoader`, `SequenceLoader`, `DatasetBundle` tested via `test_loaders.py`. |
-| **Data Quality Validators** | `src/atmograph/validators/*` | **Implemented and tested** | Schema, null, duplicate, referential integrity, DAG cycle, market share checks tested via `test_validators_*.py`. |
-| **Preprocessing & Cleaning Pipeline** | `src/atmograph/preprocessors/*` | **Implemented and tested** | String sanitization, entity filtering, deduplication, Top-N selection, stage heuristic resolution tested in `test_preprocessors.py`. |
-| **Graph Entity Models & Cypher DDL** | `src/atmograph/graph/models.py`, `cypher_generator.py`, `cypher_queries.py` | **Implemented and tested** | `CompanyNode`, `InputNode`, `StageNode`, `UNWIND` batch queries; covers only Top-20 subset (`selected_*`). |
-| **NetworkX Analytics Core** | `src/atmograph/graph/network_analytics.py` | **Implemented and tested** | Basic node/edge count, DAG check, top degree nodes. Missing centrality, HHI, paths, communities. |
-| **Neo4j Client & Batch Ingester** | `src/atmograph/neo4j/client.py`, `ingester.py` | **Partially implemented** | Supports live Neo4j driver connect and dry-run fallback; lacks full schema migration, error quarantine, and live tests. |
-| **CLI & Runner Scripts** | `src/atmograph/cli.py`, `scripts/run_pipeline.py` | **Implemented and tested** | `validate`, `preprocess`, `export-graph`, `run-all` verified via `test_integration.py`. |
-| **FastAPI Backend (`v2.0.0`)** | `origin/Sai-Mridula:backend/main.py` | **Implemented but not tested** | 7 endpoints (`/`, `/health`, `/graph/summary`, `/analyze/disruption`, `/neo4j/*`). Not yet integrated onto `Subramani`. |
-| **Semiconductor Full-Graph Importer** | `origin/Sai-Mridula:backend/import_semiconductor_graph.py` | **Implemented but not tested** | Batch-imports 525 nodes & 1,429 relationships to Neo4j. Not yet on `Subramani`; requires live Neo4j + `.env`. |
-| **Day 4 HHI & Dependency Scripts** | `origin/Sai-Mridula:analyze_supplier_*.py` | **Implemented but not tested** | Computes eligible HHI concentration & entity classifications; outputs CSVs required by `backend/main.py`. |
-| **Day 6 & 7 Disruption & Risk Scripts** | `origin/Sai-Mridula:analyze_disruption_impact.py`, `analyze_supplier_risk.py` | **Implemented but not tested** | BFS shortest-path downstream trace & single-supplier alternative tables. Interactive CLI only unless called via `backend/main.py`. |
-| **NLP Disruption Engine** | `origin/Divya-Singhwani:nlp/nlp_disruption.py` | **Broken (in local env) / Unmerged** | Requires `spacy` (`en_core_web_sm`) & `feedparser` (not installed locally); only covers 4 disruption categories; not yet on `Subramani`. |
-| **GNN Risk & Delay Models (GCN/GAT)** | `origin/sakthivel-l:graph_ml/*` | **Experimental / Broken (in local env)** | Requires `torch_geometric` (not installed); trained on 90 synthetic simulated shock scenarios; not connected to FastAPI. |
-| **Frontend Enterprise Command Centre** | None | **Missing** | Zero UI code exists on any branch. |
-| **Interactive Graph & Global Map UI** | None | **Missing** | Zero geospatial or graph explorer visualization UI exists. |
-| **Supply Chain Digital Twin** | None | **Missing** | No snapshot state manager, scenario builder, or comparator exists. |
-| **Configurable Explainable Risk API** | None | **Missing** | No weighted multi-dimensional risk scoring service or `/api/v1/risk` endpoints exist. |
-| **Entity Resolution (NLP -> Graph)** | None | **Missing** | `graph_ml/disruption_adapter.py` has partial country alias dict; no confidence-scored fuzzy + review resolver exists. |
-| **Auth, RBAC, Audit Logs, WebSockets** | None | **Missing** | Zero authentication, authorization, notification streams, or audit trails exist. |
-| **PDF/Excel/JSON Report Generator** | None | **Missing** | `reportlab` is installed on host, but zero report generation service exists. |
-| **Docker / Compose Infrastructure** | None | **Missing** | No `Dockerfile` or `docker-compose.yml` exists. |
+| **Config, Logging & Unified `NEO4J_DATABASE`** | `src/atmograph/config.py`, `logger.py`, `.env.example`, `default_config.yaml` | **Implemented and tested** | Fixed `Config` indentation bug; standardized `NEO4J_DATABASE=atmograph-semiconductor` across API, importer, and driver. |
+| **CSV Loaders, Validators & Preprocessors** | `src/atmograph/{loaders,validators,preprocessors}/*` | **Implemented and tested** | Tested across 18 unit/integration tests; `test_cli_execution` isolated with `tmp_path`. |
+| **Preserved FastAPI Baseline (`v2.0.0`)** | `backend/main.py`, `analyze_*.py` | **Implemented and tested** | All 7 legacy endpoints (`/`, `/health`, `/graph/summary`, `/analyze/disruption`, `/neo4j/*`) verified via `test_fastapi_baseline.py`. |
+| **Dual-Mode GraphStore & Unified Cypher Schema** | `src/atmograph/services/graph_store.py`, `neo4j/{client,ingester}.py` | **Implemented and tested** | `525` nodes, `1,429` relationships; 15 constraints + 7 indexes; live Neo4j + explicit `networkx_fallback` verified via `test_neo4j_hardening.py`. |
+| **Data Governance & Quarantine** | `src/atmograph/services/data_governance.py` | **Implemented and tested** | Completeness profiling, anomaly counts (`246` missing shares, `115` null stage inputs, `21` quarantined stage refs), lineage. |
+| **Graph Analytics Engine** | `src/atmograph/services/graph_analytics_service.py` | **Implemented and tested** | Centrality (degree, betweenness, closeness, PageRank), communities, HHI concentration, 5 named single-source SPoFs, multi-hop traces, alternative paths. |
+| **NLP Disruption Intelligence & Entity Resolution** | `src/atmograph/services/{nlp_service,entity_resolution}.py` | **Implemented and tested** | 20 event categories, gazetteer NER (plus optional spaCy), RSS XML parser, fuzzy + alias matching with `NEEDS_REVIEW` queue. |
+| **Explainable Risk Assessment Engine** | `src/atmograph/services/risk_engine.py` | **Implemented and tested** | 7 observable dimensions, configurable weights, explicit confidence/uncertainty & missing-dimension reporting. |
+| **Versioned `/api/v1/` REST Integration** | `src/atmograph/api/v1/router.py` | **Implemented and tested** | 18 P0 endpoints mounted cleanly on `backend/main.py` verified via `test_p0_intelligence.py`. |
+| **Multi-Hop Weighted Ripple Engine** | `src/atmograph/services/ripple_engine.py` | **Missing (Phase B)** | To implement weighted share propagation, depth decay, bottleneck & stage impact APIs (`/api/v1/ripple/*`). |
+| **Supply Chain Digital Twin** | `src/atmograph/services/digital_twin.py` | **Missing (Phase B)** | To implement snapshots, scenario builder, side-by-side comparator (`/api/v1/digital-twin/*`). |
+| **Alternative Supplier & Mitigation Engine** | `src/atmograph/services/mitigation_engine.py` | **Missing (Phase B)** | To rank real diversification options while flagging missing capacity/cost/lead-time (`/api/v1/mitigation/*`). |
+| **Experimental GNN & Baseline ML Pipeline** | `src/atmograph/ml/` | **Missing (Phase B)** | Pure-PyTorch GCN/GraphSAGE/GAT + sklearn baselines with explicit synthetic scenario labels (`/api/v1/predictions/*`). |
+| **Enterprise React + TypeScript Frontend** | `frontend/` | **Missing (Phase C)** | Full Vite + Tailwind + React Flow + Recharts + Leaflet Dark Intelligence Command Centre. |
+| **Auth/RBAC, WebSocket Alerts, PDF/XLSX Reports & Docker** | `src/atmograph/services/{auth,alert,report}_service.py`, `docker*` | **Missing (Phase D)** | JWT + RBAC, real-time WS alerts, PDF/Excel/CSV/JSON exports, Docker Compose + Security/Deployment docs. |

@@ -33,9 +33,10 @@ import analyze_disruption_impact as analysis
 # 2. NEO4J DATABASE CONFIGURATION
 # ============================================================
 
+load_dotenv(BASE_DIR / ".env")
 load_dotenv(BASE_DIR / "backend" / ".env")
 
-NEO4J_DATABASE = "atmograph-semiconductor"
+NEO4J_DATABASE = os.getenv("NEO4J_DATABASE", "atmograph-semiconductor")
 
 
 @lru_cache(maxsize=1)

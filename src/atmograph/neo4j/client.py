@@ -24,12 +24,12 @@ class Neo4jClient:
         uri: Optional[str] = None,
         username: Optional[str] = None,
         password: Optional[str] = None,
-        database: Optional[str] = "neo4j"
+        database: Optional[str] = None
     ):
         self.uri = uri or os.getenv("NEO4J_URI", "bolt://localhost:7687")
         self.username = username or os.getenv("NEO4J_USERNAME", "neo4j")
         self.password = password or os.getenv("NEO4J_PASSWORD", "password")
-        self.database = database or os.getenv("NEO4J_DATABASE", "neo4j")
+        self.database = database or os.getenv("NEO4J_DATABASE", "atmograph-semiconductor")
         self._driver: Optional[Driver] = None
 
     def connect(self) -> bool:

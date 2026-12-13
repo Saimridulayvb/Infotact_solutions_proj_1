@@ -20,7 +20,7 @@ preprocessing:
 neo4j:
   uri: "bolt://localhost:7687"
   username: "neo4j"
-  database: "neo4j"
+  database: "atmograph-semiconductor"
   batch_size: 500
   connection_timeout: 30
   max_retry_attempts: 3

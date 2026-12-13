@@ -31,9 +31,10 @@ from neo4j import GraphDatabase
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
 
-DATABASE_NAME = "atmograph-semiconductor"
-
+load_dotenv(PROJECT_ROOT / ".env")
 load_dotenv(PROJECT_ROOT / "backend" / ".env")
+
+DATABASE_NAME = os.getenv("NEO4J_DATABASE", "atmograph-semiconductor")
 
 NEO4J_URI = os.getenv("NEO4J_URI")
 NEO4J_USERNAME = os.getenv("NEO4J_USERNAME")
