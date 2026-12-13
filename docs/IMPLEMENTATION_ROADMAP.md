@@ -1,37 +1,22 @@
 # AtmoGraph — Phased Implementation Roadmap (Subramani Branch)
 
-All development commits and pushes occur strictly on the `Subramani` branch, preserving existing FastAPI contracts and `src/atmograph/` modular packages.
+All development commits remain strictly on `Subramani`, preserving the original FastAPI contracts (`backend/main.py`) and `src/atmograph/` modular pipeline.
+
+## Status Summary
+- **Phase A (Existing Foundation & Config Unification):** Completed and verified (`41` backend tests passing at Phase A checkpoint).
+- **Phase B (Core Intelligence — Ripple, Digital Twin, Mitigation, Experimental GNN):** Completed and verified (`46` backend tests passing at Phase B checkpoint).
+- **Phase C (Enterprise React + TypeScript Dark Command Centre):** Completed (`10` integrated pages wired to `/api/v1/*`, `npm test` + `tsc -b && vite build` passing).
+- **Phase D (Enterprise Security, WebSocket Alerts, PDF/XLSX Reporting, Docker & Docs):** Completed and verified.
+- **Phase E (End-to-End 14-Step Acceptance Workflow & Final Git Delivery):** Completed (`tests/test_e2e_acceptance.py` passing across all 14 steps).
 
 ---
 
-## Priority P0 — Functional Foundation (Current Focus)
+## Implemented Milestones
 
-| Step | Deliverable | Target Modules / Files | Acceptance Criteria |
-| :---: | :--- | :--- | :--- |
-| **P0.0** | **Verified Baseline Integration** | `backend/main.py`, `analyze_*.py`, `data/processed/*`, `tests/test_fastapi_baseline.py` | Preserve all 7 FastAPI endpoints from `Sai-Mridula`; generate Day 4 CSVs; 25 existing + FastAPI baseline tests pass. |
-| **P0.1** | **Unified Neo4j & Graph Store Engine** | `src/atmograph/neo4j/*`, `src/atmograph/services/graph_store.py` | Unified schema (Provider/Company, SupplyChainInput/Input, Stage, Disruption, NewsArticle, RiskAssessment, Prediction); constraints, idempotent `MERGE`, live Neo4j + faithful NetworkX fallback store (525 nodes, 1,429 edges). |
-| **P0.2** | **Data Engineering & Provenance** | `src/atmograph/services/data_governance.py`, quarantine + provenance | Multi-format ingestion (CSV/JSON), data profiling, outlier detection, failed-record quarantine, explicit real vs inferred/simulated provenance. |
-| **P0.3** | **Graph Analytics Service** | `src/atmograph/services/graph_analytics_service.py` | Degree, betweenness, closeness, PageRank, shortest & alternative paths, HHI concentration, single-source SPoFs, community detection, country dependency computed dynamically from graph data. |
-| **P0.4** | **NLP Disruption Intelligence** | `src/atmograph/services/nlp_service.py` | Supports all 20 disruption categories, entity extraction (company/country/port/product), severity & confidence scoring, duplicate detection, RSS/text ingestion without external binary failure. |
-| **P0.5** | **Entity Resolution & Graph Sync** | `src/atmograph/services/entity_resolution.py` | Exact/alias/fuzzy matching of NLP entities to 396 Providers & 126 Inputs, manual review queue for uncertain matches, persists verified `Disruption`/`NewsArticle` nodes & `AFFECTS` edges into graph store/Neo4j. |
-| **P0.6** | **Explainable Risk Assessment Engine** | `src/atmograph/services/risk_engine.py` | Transparent documented weighted formula, configurable weights, explicit confidence & missing-dimension uncertainty, contributing factors, dependency paths, mitigation hints. |
-| **P0.7** | **Versioned FastAPI `/api/v1/` Integration** | `src/atmograph/api/v1/*`, mounted in `backend/main.py` | Connects P0.1–P0.6 to FastAPI without modifying existing routes; full `TestClient` API + end-to-end tests passing. |
-
----
-
-## Priority P1 — Advanced Intelligence & Interactive Command Centre
-
-- **P1.1:** Multi-Hop Weighted Ripple Effect Propagation Engine (`/api/v1/ripple/*`).
-- **P1.2:** Supply Chain Digital Twin & Scenario Comparison (`/api/v1/digital-twin/*`, snapshot versioning, assumption logging).
-- **P1.3:** Alternative Supplier & Route Optimizer (`/api/v1/mitigation/*` honoring incomplete cost/capacity indicators).
-- **P1.4:** Baseline ML & Experimental Pure-PyTorch GNN Risk/Delay Pipeline (`/api/v1/predictions/*`, separate evaluation metrics, feature importance / neighbor explainability).
-- **P1.5:** Enterprise React + TypeScript Dark Intelligence Command Centre (`frontend/`), Interactive Graph Explorer, Global Geospatial Map, Scenario Simulator, and Risk Dashboards wired to real `/api/v1/` endpoints.
-
----
-
-## Priority P2 — Enterprise Governance, Reporting & Hardening
-
-- **P2.1:** Auth & RBAC (`Admin` / `Analyst` roles, hashed credentials, JWT tokens, protected mutating routes).
-- **P2.2:** Real-Time WebSocket Notifications, Alert Engine & Immutable Audit Logs.
-- **P2.3:** Downloadable PDF (`reportlab`), Excel/CSV, and JSON Executive & Risk Reports with provenance stamps.
-- **P2.4:** Dockerfiles, `docker-compose.yml`, deployment & backup/recovery docs (`docs/DEPLOYMENT.md`, `docs/SECURITY.md`), full end-to-end acceptance tests (Part 24 Port Disruption Scenario).
+| Phase | Milestone | Key Deliverables | Verification |
+| :--- | :--- | :--- | :--- |
+| **P0 / Phase A** | Verified Baseline, Unified `NEO4J_DATABASE` & Graph Store | `backend/main.py`, `GraphStore`, `UnifiedCypherSchema`, `DataGovernanceService`, `GraphAnalyticsService`, `NLPDisruptionService`, `EntityResolutionService`, `RiskAssessmentEngine` | `pytest tests` |
+| **Phase B** | Multi-Hop Ripple, Digital Twin, Mitigation & Experimental GNN | `RippleEffectEngine`, `DigitalTwinService`, `MitigationEngine`, Pure-PyTorch `GCN`/`GraphSAGE`/`GAT` + `sklearn` baseline (`/api/v1/ripple/*`, `/digital-twin/*`, `/mitigation/*`, `/predictions/*`) | `test_phase_b_intelligence.py` |
+| **Phase C** | React + TypeScript Intelligence Dashboard (`frontend/`) | Collapsible command layout, React Flow interactive explorer, Leaflet centroid map, Recharts analytics, Scenario Comparator, ML/Risk distinction | `vitest run`, `tsc -b && vite build` |
+| **Phase D** | Security, Alerts, Reporting & Deployment | PBKDF2/JWT/RBAC (`auth_service.py`), WebSocket alerts (`alert_service.py`), PDF/XLSX/CSV/JSON reports (`report_service.py`), `Dockerfile.*`, `docker-compose.yml`, `docs/*` | `test_phase_d_enterprise.py` |
+| **Phase E** | End-to-End 14-Step Workflow & Delivery | Continuous acceptance suite exercising ingest -> resolve -> verify -> risk -> ripple -> digital twin -> mitigation -> GNN -> PDF/XLSX/audit | `test_e2e_acceptance.py` |
