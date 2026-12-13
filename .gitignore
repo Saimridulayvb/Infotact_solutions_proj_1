@@ -13,6 +13,7 @@ __pycache__/
 
 # Environment variables and secrets
 .env
+backend/.env
 .env.local
 .env.*.local
 *.pem
@@ -44,8 +45,10 @@ eggs/
 Thumbs.db
 desktop.ini
 
-# Logs and databases
+# Logs, runtime caches, and databases
 *.log
 *.sqlite3
 mlflow.db
 .system_generated/
+data/processed/runtime_disruptions_state.json
+data/processed/quarantine/
