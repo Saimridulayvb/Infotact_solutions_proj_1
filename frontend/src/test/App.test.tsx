@@ -102,8 +102,9 @@ describe("AtmoGraph Enterprise Frontend", () => {
     });
     vi.mocked(AtmoGraphAPI.predictML).mockResolvedValue({
       is_experimental: true,
+      model_used: "graphsage",
       experimental_warning: "Trained on synthetic scenarios",
-      predictions: [{ entity_id: "P88", entity_name: "ASML", predicted_risk_probability: 0.81, predicted_delay_days: 14.2 }],
+      top_predictions: [{ entity_id: "P88", entity_name: "ASML", predicted_risk_score: 81.4, baseline_risk_probability: 0.81, predicted_delay_days_est: 14.2 }],
     });
     vi.mocked(AtmoGraphAPI.getDataQuality).mockResolvedValue({
       dataset_version: "1.0.0",
