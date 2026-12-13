@@ -57,3 +57,9 @@ data/processed/runtime_audit_logs.json
 data/processed/runtime_alerts.json
 data/processed/ml_artifacts/
 data/processed/quarantine/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
