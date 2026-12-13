@@ -1,20 +1,18 @@
 # Supply Chain Disruption NLP Engine (`nlp/`)
 
-Automated news ingestion, Named Entity Recognition (NER), disruption event classification, and severity scoring module for real-time supply chain risk monitoring.
+Automated news ingestion, Named Entity Recognition (NER), disruption event classification, downstream sector ripple tagging, and severity scoring module for real-time supply chain risk monitoring and Neo4j/GNN graph construction.
 
-## Features
-- **Multi-Source RSS Aggregation:** Fetches live headlines from *Supply Chain Dive*, *FreightWaves*, and *Google News RSS* with automatic fallback handling for rate-limited (`403`/`429`/`503`) feeds.
-- **Text Normalization & Deduplication:** Normalizes Unicode punctuation/whitespace and deduplicates headlines across feeds using normalized title keys and deterministic SHA-256 event IDs.
-- **Entity Extraction (`spaCy`):** Uses `en_core_web_sm` with a custom `EntityRuler` and false-positive filtering to extract affected organizations (`ORG`) and locations/facilities (`GPE`, `LOC`, `FAC`).
-- **Hybrid Disruption Classification:** Combines `PhraseMatcher` and token-level lemma/case-insensitive `Matcher` rules to classify headlines into:
-  - `LABOR_STRIKE`
-  - `PORT_CONGESTION`
-  - `FACILITY_SHUTDOWN`
-  - `GEOPOLITICAL_TRADE`
-  - `GENERAL_DISRUPTION`
-- **Severity Scoring (`1–10`):** Calculates a risk score (`LOW`: 1–3, `MEDIUM`: 4–6, `HIGH`: 7–10) based on disruption category weights, named entities, and high-impact lemmas (`halt`, `blockade`, `outbreak`, etc.).
+## Core Capabilities
 
-## Setup & Installation
+* **Multi-Source RSS Ingestion (`fetch_supply_chain_news`):** Aggregates headlines from Supply Chain Dive, FreightWaves, and Google News RSS with text normalization (`NFKC`), headline-source splitting, and title deduplication.
+* **Domain-Tuned NER (`EntityRuler` + `en_core_web_sm`):** Extracts global carriers (`Maersk`, `Hapag-Lloyd`, `CMA CGM`, `DHL`, `COSCO`, `MSC`), manufacturers (`TSMC`, `NVIDIA`, `Amazon`, `Walmart`), and maritime chokepoints (`Red Sea`, `Suez Canal`, `Panama Canal`, `Strait of Hormuz`, `Taiwan Strait`), while filtering false positives (`AI`, `Q1`–`Q4`).
+* **Hybrid Event Classification (`PhraseMatcher` + Lemma `Matcher`):** Categorizes headlines into `FACILITY_SHUTDOWN`, `PORT_CONGESTION`, `LABOR_STRIKE`, `GEOPOLITICAL_TRADE`, or `GENERAL_DISRUPTION`.
+* **Downstream Sector Ripple Tagging (`detect_affected_sectors`):** Maps each disruption to impacted downstream industries (`MARITIME_FREIGHT`, `SEMICONDUCTORS_ELECTRONICS`, `AUTOMOTIVE_MANUFACTURING`, `RETAIL_CONSUMER_GOODS`, or `GENERAL_LOGISTICS`).
+* **Severity Scoring (`calculate_severity`):** Assigns a `1–10` risk score and tier (`LOW`, `MEDIUM`, `HIGH`) based on category weights, named entity presence, and high-impact action lemmas (`halt`, `blockade`, `closure`, `indefinite`).
+* **Dashboard KPIs & Graph Export (`summarize_disruption_trends`, `build_graph_payload`):** Generates aggregate KPI metrics alongside Neo4j/GNN-ready node (`DisruptionEvent`, `Organization`, `Location`) and edge (`AFFECTS_ORG`, `OCCURRED_AT`) payloads.
+
+## Setup & Execution
+
 ```bash
 pip install -r nlp/requirements.txt
 python -m spacy download en_core_web_sm
