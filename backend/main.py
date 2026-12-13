@@ -3,11 +3,15 @@ from functools import lru_cache
 from pathlib import Path
 import json
 import sys
+import os
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from typing import Literal
+
+from dotenv import load_dotenv
+from neo4j import GraphDatabase
 
 
 # ============================================================
@@ -23,18 +27,48 @@ import analyze_disruption_impact as analysis
 
 
 # ============================================================
-# 2. FASTAPI APPLICATION
+# 2. NEO4J DATABASE CONFIGURATION
+# ============================================================
+
+load_dotenv(BASE_DIR / "backend" / ".env")
+
+NEO4J_DATABASE = "atmograph-semiconductor"
+
+
+@lru_cache(maxsize=1)
+def get_neo4j_driver():
+
+    uri = os.getenv("NEO4J_URI")
+    username = os.getenv("NEO4J_USERNAME")
+    password = os.getenv("NEO4J_PASSWORD")
+
+    if not all([uri, username, password]):
+        raise RuntimeError(
+            "Neo4j configuration missing in backend/.env"
+        )
+
+    return GraphDatabase.driver(
+        uri,
+        auth=(username, password)
+    )
+
+
+# ============================================================
+# 3. FASTAPI APPLICATION
 # ============================================================
 
 app = FastAPI(
     title="AtmoGraph API",
-    description="Semiconductor Supply Chain Disruption Impact Analysis",
-    version="1.0.0"
+    description=(
+        "Semiconductor Supply Chain Disruption "
+        "Impact Analysis with Neo4j Integration"
+    ),
+    version="2.0.0"
 )
 
 
 # ============================================================
-# 3. REQUEST MODEL
+# 4. REQUEST MODEL
 # ============================================================
 
 class DisruptionRequest(BaseModel):
@@ -48,7 +82,7 @@ class DisruptionRequest(BaseModel):
 
 
 # ============================================================
-# 4. LOAD AND CACHE DATA
+# 5. LOAD AND CACHE DATA
 # ============================================================
 
 @lru_cache(maxsize=1)
@@ -68,7 +102,7 @@ def get_dependency_graph():
 
 
 # ============================================================
-# 5. CONVERT DATAFRAME TO JSON-SAFE RECORDS
+# 6. CONVERT DATAFRAME TO JSON-SAFE RECORDS
 # ============================================================
 
 def dataframe_to_records(dataframe):
@@ -81,7 +115,7 @@ def dataframe_to_records(dataframe):
 
 
 # ============================================================
-# 6. CREATE DISRUPTION SCENARIO
+# 7. CREATE DISRUPTION SCENARIO
 # ============================================================
 
 def create_api_scenario(request, data):
@@ -161,7 +195,7 @@ def create_api_scenario(request, data):
 
 
 # ============================================================
-# 7. RUN DISRUPTION ANALYSIS
+# 8. RUN DISRUPTION ANALYSIS
 # ============================================================
 
 def run_disruption_analysis(scenario, data, graph):
@@ -219,7 +253,7 @@ def run_disruption_analysis(scenario, data, graph):
 
 
 # ============================================================
-# 8. ROOT ENDPOINT
+# 9. ROOT ENDPOINT
 # ============================================================
 
 @app.get("/")
@@ -229,12 +263,13 @@ def root():
         "project": "AtmoGraph",
         "message": "Supply Chain Disruption Analysis API",
         "status": "running",
+        "database": NEO4J_DATABASE,
         "documentation": "/docs"
     }
 
 
 # ============================================================
-# 9. HEALTH ENDPOINT
+# 10. API HEALTH ENDPOINT
 # ============================================================
 
 @app.get("/health")
@@ -247,7 +282,7 @@ def health():
 
 
 # ============================================================
-# 10. GRAPH SUMMARY ENDPOINT
+# 11. EXISTING GRAPH SUMMARY ENDPOINT
 # ============================================================
 
 @app.get("/graph/summary")
@@ -291,7 +326,7 @@ def graph_summary():
 
 
 # ============================================================
-# 11. DISRUPTION ANALYSIS ENDPOINT
+# 12. EXISTING DISRUPTION ANALYSIS ENDPOINT
 # ============================================================
 
 @app.post("/analyze/disruption")
@@ -335,3 +370,205 @@ def analyze_disruption(request: DisruptionRequest):
             status_code=500,
             detail=f"Analysis failed: {str(error)}"
         )
+
+
+# ============================================================
+# 13. NEO4J HEALTH CHECK
+# ============================================================
+
+@app.get("/neo4j/health")
+def neo4j_health():
+
+    try:
+
+        driver = get_neo4j_driver()
+
+        driver.verify_connectivity()
+
+        with driver.session(
+            database=NEO4J_DATABASE
+        ) as session:
+
+            result = session.run(
+                "RETURN 'Connected to Neo4j' AS message"
+            )
+
+            message = result.single()["message"]
+
+        return {
+            "status": "connected",
+            "database": NEO4J_DATABASE,
+            "message": message
+        }
+
+    except Exception as error:
+
+        raise HTTPException(
+            status_code=503,
+            detail=f"Neo4j connection failed: {str(error)}"
+        )
+
+
+# ============================================================
+# 14. NEO4J GRAPH SUMMARY
+# ============================================================
+
+@app.get("/neo4j/summary")
+def neo4j_summary():
+
+    try:
+
+        driver = get_neo4j_driver()
+
+        with driver.session(
+            database=NEO4J_DATABASE
+        ) as session:
+
+            node_result = session.run("""
+                MATCH (n)
+                RETURN count(n) AS total_nodes
+            """)
+
+            total_nodes = node_result.single()["total_nodes"]
+
+            relationship_result = session.run("""
+                MATCH ()-[r]->()
+                RETURN count(r) AS total_relationships
+            """)
+
+            total_relationships = (
+                relationship_result.single()["total_relationships"]
+            )
+
+            label_result = session.run("""
+                CALL db.labels()
+                YIELD label
+                RETURN collect(label) AS labels
+            """)
+
+            labels = label_result.single()["labels"]
+
+            relationship_types_result = session.run("""
+                CALL db.relationshipTypes()
+                YIELD relationshipType
+                RETURN collect(relationshipType) AS relationship_types
+            """)
+
+            relationship_types = (
+                relationship_types_result.single()["relationship_types"]
+            )
+
+            node_counts = {}
+
+            for label in labels:
+
+                result = session.run(
+                    f"MATCH (n:`{label}`) RETURN count(n) AS total"
+                )
+
+                node_counts[label] = result.single()["total"]
+
+            relationship_counts = {}
+
+            for rel_type in relationship_types:
+
+                result = session.run(
+                    f"MATCH ()-[r:`{rel_type}`]->() "
+                    "RETURN count(r) AS total"
+                )
+
+                relationship_counts[rel_type] = (
+                    result.single()["total"]
+                )
+
+        return {
+            "status": "success",
+            "project": "AtmoGraph",
+            "database": NEO4J_DATABASE,
+            "total_nodes": total_nodes,
+            "total_relationships": total_relationships,
+            "node_counts": node_counts,
+            "relationship_counts": relationship_counts
+        }
+
+    except Exception as error:
+
+        raise HTTPException(
+            status_code=500,
+            detail=f"Neo4j summary failed: {str(error)}"
+        )
+
+
+# ============================================================
+# 15. NEO4J GRAPH SCHEMA
+# ============================================================
+
+@app.get("/neo4j/schema")
+def neo4j_schema():
+
+    try:
+
+        driver = get_neo4j_driver()
+
+        with driver.session(
+            database=NEO4J_DATABASE
+        ) as session:
+
+            labels_result = session.run("""
+                CALL db.labels()
+                YIELD label
+                RETURN collect(label) AS labels
+            """)
+
+            labels = labels_result.single()["labels"]
+
+            relationships_result = session.run("""
+                CALL db.relationshipTypes()
+                YIELD relationshipType
+                RETURN collect(relationshipType) AS types
+            """)
+
+            relationship_types = (
+                relationships_result.single()["types"]
+            )
+
+            properties_result = session.run("""
+                MATCH (n)
+                UNWIND labels(n) AS label
+                UNWIND keys(n) AS property
+                RETURN label, collect(DISTINCT property) AS properties
+            """)
+
+            node_properties = {}
+
+            for record in properties_result:
+                node_properties[record["label"]] = (
+                    record["properties"]
+                )
+
+        return {
+            "status": "success",
+            "database": NEO4J_DATABASE,
+            "node_labels": labels,
+            "relationship_types": relationship_types,
+            "node_properties": node_properties
+        }
+
+    except Exception as error:
+
+        raise HTTPException(
+            status_code=500,
+            detail=f"Schema retrieval failed: {str(error)}"
+        )
+
+
+# ============================================================
+# 16. SHUTDOWN DATABASE CONNECTION
+# ============================================================
+
+@app.on_event("shutdown")
+def shutdown_event():
+
+    if get_neo4j_driver.cache_info().currsize > 0:
+        get_neo4j_driver().close()
+        get_neo4j_driver.cache_clear()
