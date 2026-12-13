@@ -13,18 +13,26 @@ from fastapi import APIRouter, HTTPException, Query
 
 from atmograph.api.v1.dependencies import (
     get_analytics_service,
+    get_digital_twin_service,
     get_governance_service,
     get_graph_store,
+    get_mitigation_engine,
+    get_ml_pipeline,
     get_nlp_service,
     get_resolution_service,
+    get_ripple_engine,
     get_risk_engine,
 )
 from atmograph.api.v1.schemas import (
     ArticleAnalyzeRequest,
+    DigitalTwinScenarioRequest,
     DisruptionVerifyRequest,
     ManualIngestRequest,
+    MLPredictionRequest,
     Neo4jSyncRequest,
+    RippleSimulateRequest,
     RSSIngestRequest,
+    ScenarioCompareRequest,
 )
 from atmograph.services.risk_engine import RiskWeights
 
@@ -417,3 +425,126 @@ def neo4j_connection_status() -> Dict[str, Any]:
 @api_v1_router.post("/neo4j/sync")
 def sync_neo4j(req: Neo4jSyncRequest) -> Dict[str, Any]:
     return get_graph_store().sync_to_neo4j(dry_run=req.dry_run)
+
+
+# ==============================================================================
+# PHASE B: RIPPLE ENGINE, DIGITAL TWIN, MITIGATION & EXPERIMENTAL GNN APIs
+# ==============================================================================
+
+
+@api_v1_router.post("/ripple/propagate")
+def propagate_ripple(req: RippleSimulateRequest) -> Dict[str, Any]:
+    try:
+        return get_ripple_engine().propagate(
+            target_type=req.target_type,
+            target_id=req.target_id,
+            severity=req.severity,
+            max_depth=req.max_depth,
+            decay_factor=req.decay_factor,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@api_v1_router.get("/mitigation/input/{input_id}")
+def mitigation_for_input(
+    input_id: str,
+    exclude_provider: Optional[str] = Query(None),
+    exclude_country: Optional[str] = Query(None),
+) -> Dict[str, Any]:
+    try:
+        return get_mitigation_engine().recommend_for_input(
+            input_id=input_id,
+            exclude_provider_ids=[exclude_provider] if exclude_provider else None,
+            exclude_countries=[exclude_country] if exclude_country else None,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@api_v1_router.get("/mitigation/provider/{provider_id}")
+def mitigation_for_provider(provider_id: str) -> Dict[str, Any]:
+    try:
+        return get_mitigation_engine().recommend_for_provider_disruption(provider_id=provider_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@api_v1_router.get("/mitigation/single-source")
+def single_source_mitigation_portfolio() -> Dict[str, Any]:
+    return get_mitigation_engine().get_single_source_portfolio()
+
+
+@api_v1_router.get("/digital-twin/snapshots")
+def list_twin_snapshots() -> Dict[str, Any]:
+    twin = get_digital_twin_service()
+    return {"total": len(twin.snapshots), "snapshots": twin.snapshots}
+
+
+@api_v1_router.post("/digital-twin/snapshots")
+def create_twin_snapshot(label: str = Query("Manual Baseline Snapshot")) -> Dict[str, Any]:
+    return get_digital_twin_service().capture_snapshot(label=label)
+
+
+@api_v1_router.post("/digital-twin/scenarios")
+def run_digital_twin_scenario(req: DigitalTwinScenarioRequest) -> Dict[str, Any]:
+    try:
+        return get_digital_twin_service().run_scenario(
+            scenario_name=req.scenario_name,
+            target_type=req.target_type,
+            target_id=req.target_id,
+            disruption_type=req.disruption_type,
+            severity=req.severity,
+            duration_days=req.duration_days,
+            capacity_reduction=req.capacity_reduction,
+            max_depth=req.max_depth,
+            decay_factor=req.decay_factor,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@api_v1_router.get("/digital-twin/scenarios")
+def list_digital_twin_scenarios() -> Dict[str, Any]:
+    twin = get_digital_twin_service()
+    items = list(twin.scenarios.values())
+    items.sort(key=lambda s: s["executed_at"], reverse=True)
+    return {"total": len(items), "items": items}
+
+
+@api_v1_router.post("/digital-twin/compare")
+def compare_digital_twin_scenarios(req: ScenarioCompareRequest) -> Dict[str, Any]:
+    try:
+        return get_digital_twin_service().compare_scenarios(req.scenario_ids)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@api_v1_router.post("/predictions/train")
+def train_experimental_models(epochs: int = Query(25, ge=5, le=100)) -> Dict[str, Any]:
+    return get_ml_pipeline().train_and_evaluate(epochs=epochs)
+
+
+@api_v1_router.get("/predictions/metrics")
+def get_experimental_model_metrics() -> Dict[str, Any]:
+    return get_ml_pipeline().ensure_trained()
+
+
+@api_v1_router.post("/predictions/predict")
+def predict_experimental_risk(req: MLPredictionRequest) -> Dict[str, Any]:
+    try:
+        return get_ml_pipeline().predict(
+            target_type=req.target_type,
+            target_id=req.target_id,
+            severity=req.severity,
+            model_type=req.model_type,
+            top_k=req.top_k,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))

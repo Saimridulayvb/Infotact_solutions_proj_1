@@ -35,3 +35,44 @@ class ManualIngestRequest(BaseModel):
 
 class Neo4jSyncRequest(BaseModel):
     dry_run: bool = Field(True)
+
+
+class RippleSimulateRequest(BaseModel):
+    target_type: Literal["PROVIDER", "INPUT", "COUNTRY", "DISRUPTION_EVENT"]
+    target_id: str = Field(..., min_length=1, max_length=100)
+    severity: int = Field(7, ge=1, le=10)
+    max_depth: int = Field(4, ge=1, le=6)
+    decay_factor: float = Field(0.72, gt=0.1, le=1.0)
+
+
+class DigitalTwinScenarioRequest(BaseModel):
+    scenario_name: str = Field(..., min_length=3, max_length=200)
+    target_type: Literal["PROVIDER", "INPUT", "COUNTRY", "DISRUPTION_EVENT"]
+    target_id: str = Field(..., min_length=1, max_length=100)
+    disruption_type: Literal[
+        "SUPPLIER_SHUTDOWN",
+        "SUPPLIER_BANKRUPTCY",
+        "PORT_CONGESTION",
+        "SHIPPING_DELAY",
+        "NATURAL_DISASTER",
+        "EXPORT_RESTRICTION",
+        "INPUT_SHORTAGE",
+        "COUNTRY_DISRUPTION",
+    ] = "SUPPLIER_SHUTDOWN"
+    severity: int = Field(8, ge=1, le=10)
+    duration_days: int = Field(30, ge=1, le=365)
+    capacity_reduction: float = Field(0.85, ge=0.05, le=1.0)
+    max_depth: int = Field(4, ge=1, le=6)
+    decay_factor: float = Field(0.72, gt=0.1, le=1.0)
+
+
+class ScenarioCompareRequest(BaseModel):
+    scenario_ids: List[str] = Field(..., min_length=2, max_length=10)
+
+
+class MLPredictionRequest(BaseModel):
+    target_type: Literal["PROVIDER", "INPUT", "COUNTRY", "DISRUPTION_EVENT"] = "PROVIDER"
+    target_id: str = Field("P88", min_length=1, max_length=100)
+    severity: int = Field(8, ge=1, le=10)
+    model_type: Literal["gat", "gcn", "graphsage", "baseline_sklearn"] = "gat"
+    top_k: int = Field(15, ge=1, le=50)
