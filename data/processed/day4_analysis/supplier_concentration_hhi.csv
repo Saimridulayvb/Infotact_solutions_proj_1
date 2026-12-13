@@ -1,0 +1,106 @@
+input_id,input_name,year,supplier_count,available_share_count,original_share_total,hhi,normalized_hhi,concentration_status
+N1,Advanced CPUs,2019,6,0,0.0,,,Not eligible
+N10,Wafer bonding and aligning tools,2025,5,5,100.0,3408.04,0.3408,Eligible
+N101,Dry etching tools (adv. pkg.),2025,7,7,100.1,2184.32,0.2184,Eligible
+N102,Dry clean tools,2025,3,3,100.0,6100.74,0.6101,Eligible
+N103,Dry etch tools,2025,8,8,100.1,2621.76,0.2622,Eligible
+N104,Plasma modification tools,2025,4,4,100.1,7631.12,0.7631,Eligible
+N105,KrF (DUV) lithography tools,2025,3,3,100.0,5326.0,0.5326,Eligible
+N106,i-line lithography tools,2025,6,6,100.1,3911.12,0.3911,Eligible
+N107,Imprint lithography,2025,3,3,100.0,8287.94,0.8288,Eligible
+N108,Direct write systems,2025,2,2,100.0,5591.68,0.5592,Eligible
+N109,Fabrication tools (for advanced packaging),2025,15,15,99.8,1412.91,0.1413,Eligible
+N11,Wafer handlers,2025,7,7,100.0,3638.44,0.3638,Eligible
+N110,CVD tools (adv. pkg.),2025,9,9,99.9,3249.85,0.325,Eligible
+N111,PVD tools (adv. pkg.),2025,7,7,100.0,5490.98,0.5491,Eligible
+N112,Spin-on deposition tools (adv. pkg.),2025,1,1,100.0,10000.0,1.0,Eligible
+N113,ECP tools (adv. pkg.),2025,7,7,100.0,6135.14,0.6135,Eligible
+N114,Overlay metrology tools,2025,3,3,99.9,4956.82,0.4957,Eligible
+N115,E-beam metrology tools,2025,4,4,100.0,3655.06,0.3655,Eligible
+N116,Defect review stations,2025,3,3,100.0,5794.58,0.5795,Eligible
+N12,Photomask handlers,2025,4,4,100.0,7022.82,0.7023,Eligible
+N120,Test tools,2025,8,8,100.0,4456.24,0.4456,Eligible
+N122,Resist processing tools (adv. pkg.),2025,4,4,100.0,8510.38,0.851,Eligible
+N123,Mask aligners,2025,5,5,100.1,6844.33,0.6844,Eligible
+N124,CMP tools (adv. pkg.),2025,4,4,100.0,5497.98,0.5498,Eligible
+N125,Single wafer spin & spray systems (adv. pkg.),2025,5,5,100.0,2812.3,0.2812,Eligible
+N127,Lithography tools (adv. pkg.),2025,5,5,99.9,7052.69,0.7053,Eligible
+N128,Deposition tools (adv. pkg.),2025,9,9,100.1,3235.7,0.3236,Eligible
+N129,Etch and clean tools (adv. pkg.),2025,11,11,99.8,1523.07,0.1523,Eligible
+N130,Direct write systems (adv. pkg.),2025,1,1,100.0,10000.0,1.0,Eligible
+N131,Die attaching tools for IC,2025,11,11,100.1,1705.08,0.1705,Eligible
+N132,Die attaching tools for non-IC,2025,8,8,100.1,2814.94,0.2815,Eligible
+N133,Manual wire bonders,2025,3,3,100.1,8585.95,0.8586,Eligible
+N134,Auto ball bonders for IC,2025,4,4,100.0,7089.78,0.709,Eligible
+N135,Auto ball bonders for non-IC,2025,5,5,100.0,3914.26,0.3914,Eligible
+N136,Automatic wedge bonders,2025,4,4,100.0,4271.94,0.4272,Eligible
+N137,Wafer level stud bonders,2025,4,4,100.0,5216.04,0.5216,Eligible
+N138,Other deposition tools (non-IC),2025,17,17,100.0,1235.86,0.1236,Eligible
+N17,Ion implanters,2025,6,6,99.9,4504.67,0.4505,Eligible
+N19,Lithography tools,2025,6,6,99.9,6763.29,0.6763,Eligible
+N2,Discrete GPUs,2019,3,0,0.0,,,Not eligible
+N20,EUV lithography tools,2025,1,1,100.0,10000.0,1.0,Eligible
+N21,ArF dry (DUV) lithography tools,2025,2,2,100.0,8942.72,0.8943,Eligible
+N22,ArF immersion (DUV) lithography tools,2025,2,2,100.0,9860.98,0.9861,Eligible
+N26,Wafer,2019,13,0,0.0,,,Not eligible
+N29,Mask exposure systems - e-beam,2025,3,3,100.0,3909.84,0.391,Eligible
+N3,FPGAs,2019,9,0,0.0,,,Not eligible
+N30,Mask exposure systems - laser beam,2025,3,3,99.9,5790.16,0.579,Eligible
+N31,Photoresists,2019,13,0,0.0,,,Not eligible
+N32,Resist processing tools,2025,5,5,100.0,8589.34,0.8589,Eligible
+N33,Photomasks,2019,11,0,0.0,,,Not eligible
+N36,Deposition tools,2025,11,11,100.0,2284.76,0.2285,Eligible
+N38,Plasma CVD tools,2025,8,8,99.9,3635.3,0.3635,Eligible
+N39,Low-pressure CVD tools,2025,8,8,100.0,2693.54,0.2694,Eligible
+N4,AI ASICs,2019,8,0,0.0,,,Not eligible
+N40,High-temperature CVD tools,2025,5,5,100.0,5809.08,0.5809,Eligible
+N41,Atomic layer deposition tools,2025,10,10,100.1,3401.68,0.3402,Eligible
+N42,Physical vapor deposition tools,2025,4,4,99.9,7023.83,0.7024,Eligible
+N43,Rapid thermal processing tools,2025,7,7,99.9,5580.87,0.5581,Eligible
+N44,Tube-based diffusion and deposition tools,2025,6,6,100.0,3444.0,0.3444,Eligible
+N45,Electrochemical plating tools,2025,3,3,100.1,8537.41,0.8537,Eligible
+N47,Chemical vapor deposition tools,2025,10,10,99.8,3136.77,0.3137,Eligible
+N48,Dry etching and cleaning tools,2025,8,8,100.0,2584.38,0.2584,Eligible
+N49,Wet etching and cleaning tools,2025,10,10,99.9,2041.29,0.2041,Eligible
+N50,Conductor etching tools,2025,9,9,100.1,3597.37,0.3597,Eligible
+N51,Insulator etching tools,2025,4,4,100.0,4137.46,0.4137,Eligible
+N52,Ion milling tools,2025,1,1,100.0,10000.0,1.0,Eligible
+N53,Dry stripping tools,2025,9,9,99.9,2100.89,0.2101,Eligible
+N54,Misc. dry etch tools,2025,7,7,100.1,4096.87,0.4097,Eligible
+N55,Etch and clean tools,2025,10,10,99.9,2144.78,0.2145,Eligible
+N59,Wafer and photomask handlers,2025,7,7,100.1,3601.18,0.3601,Eligible
+N60,Process control tools,2025,10,10,100.0,3509.58,0.351,Eligible
+N62,Photomask inspection and repair tools,2025,4,4,100.0,3976.82,0.3977,Eligible
+N63,Inspection tools (adv. pkg.),2025,4,4,100.0,4190.22,0.419,Eligible
+N64,Process monitoring tools,2025,2,2,100.0,5691.92,0.5692,Eligible
+N65,"Film, stack, and shape metrology tools",2025,9,9,100.0,2891.9,0.2892,Eligible
+N66,Critical dimensions metrology tools,2025,3,3,100.0,5926.22,0.5926,Eligible
+N67,Defect inspection tools,2025,6,6,99.9,7442.15,0.7442,Eligible
+N70,Assembly inspection tools,2025,9,9,100.1,3978.51,0.3979,Eligible
+N71,Dicing tools,2025,4,4,100.1,7631.84,0.7632,Eligible
+N72,Bonding tools,2025,13,13,100.2,1408.94,0.1409,Eligible
+N73,Die attaching tools,2025,12,12,100.1,1704.28,0.1704,Eligible
+N74,Wire bonding tools,2025,6,6,100.1,4710.66,0.4711,Eligible
+N75,Other interconnect tools,2025,17,17,99.8,938.81,0.0939,Eligible
+N76,Packaging tools,2025,10,10,99.9,2260.91,0.2261,Eligible
+N77,Integrated assembly tools,2025,1,1,100.0,10000.0,1.0,Eligible
+N79,Memory test tools,2025,6,6,100.1,4754.28,0.4754,Eligible
+N8,Crystal growing furnaces,2022,1,1,100.0,10000.0,1.0,Eligible
+N80,SoC test tools,2025,6,6,100.0,4820.36,0.482,Eligible
+N81,Burn-in test tools,2025,13,13,100.1,3160.01,0.316,Eligible
+N82,Linear and discrete testing tools,2021,10,10,99.9,2320.67,0.2321,Eligible
+N83,Handlers and probers,2025,15,15,100.3,1149.98,0.115,Eligible
+N84,Electronic design automation software,2019,13,0,0.0,,,Not eligible
+N85,Core intellectual property,2019,10,0,0.0,,,Not eligible
+N86,CMP tools,2025,5,5,100.0,3839.88,0.384,Eligible
+N88,Deposition materials,2019,7,0,0.0,,,Not eligible
+N9,Crystal machining tools,2025,4,4,99.9,5386.56,0.5387,Eligible
+N90,CMP materials,2019,13,0,0.0,,,Not eligible
+N91,Electronic gases,2019,15,0,0.0,,,Not eligible
+N92,Wet chemicals,2019,9,0,0.0,,,Not eligible
+N93,Lead frames,2019,8,0,0.0,,,Not eligible
+N94,Bond wires,2019,6,0,0.0,,,Not eligible
+N95,Ceramic packages,2019,15,0,0.0,,,Not eligible
+N96,Substrates,2019,7,0,0.0,,,Not eligible
+N97,Encapsulation resins,2019,5,0,0.0,,,Not eligible
+N98,Die attach materials,2019,5,0,0.0,,,Not eligible

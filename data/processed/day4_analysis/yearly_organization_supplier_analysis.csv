@@ -1,0 +1,106 @@
+year,provided_id,provided_name,identified_organization_suppliers
+2019,N4,AI ASICs,8
+2019,N1,Advanced CPUs,6
+2019,N94,Bond wires,6
+2019,N90,CMP materials,13
+2019,N95,Ceramic packages,15
+2019,N85,Core intellectual property,10
+2019,N88,Deposition materials,7
+2019,N98,Die attach materials,5
+2019,N2,Discrete GPUs,3
+2019,N84,Electronic design automation software,13
+2019,N91,Electronic gases,15
+2019,N97,Encapsulation resins,5
+2019,N3,FPGAs,9
+2019,N93,Lead frames,8
+2019,N33,Photomasks,11
+2019,N31,Photoresists,13
+2019,N96,Substrates,7
+2019,N26,Wafer,13
+2019,N92,Wet chemicals,9
+2021,N82,Linear and discrete testing tools,10
+2022,N8,Crystal growing furnaces,1
+2025,N21,ArF dry (DUV) lithography tools,2
+2025,N22,ArF immersion (DUV) lithography tools,2
+2025,N70,Assembly inspection tools,9
+2025,N41,Atomic layer deposition tools,10
+2025,N134,Auto ball bonders for IC,4
+2025,N135,Auto ball bonders for non-IC,5
+2025,N136,Automatic wedge bonders,4
+2025,N72,Bonding tools,13
+2025,N81,Burn-in test tools,13
+2025,N86,CMP tools,5
+2025,N124,CMP tools (adv. pkg.),4
+2025,N110,CVD tools (adv. pkg.),9
+2025,N47,Chemical vapor deposition tools,10
+2025,N50,Conductor etching tools,9
+2025,N66,Critical dimensions metrology tools,3
+2025,N9,Crystal machining tools,4
+2025,N67,Defect inspection tools,6
+2025,N116,Defect review stations,3
+2025,N36,Deposition tools,11
+2025,N128,Deposition tools (adv. pkg.),9
+2025,N71,Dicing tools,4
+2025,N73,Die attaching tools,12
+2025,N131,Die attaching tools for IC,11
+2025,N132,Die attaching tools for non-IC,8
+2025,N108,Direct write systems,2
+2025,N130,Direct write systems (adv. pkg.),1
+2025,N102,Dry clean tools,3
+2025,N103,Dry etch tools,8
+2025,N48,Dry etching and cleaning tools,8
+2025,N101,Dry etching tools (adv. pkg.),7
+2025,N53,Dry stripping tools,9
+2025,N115,E-beam metrology tools,4
+2025,N113,ECP tools (adv. pkg.),7
+2025,N20,EUV lithography tools,1
+2025,N45,Electrochemical plating tools,3
+2025,N55,Etch and clean tools,10
+2025,N129,Etch and clean tools (adv. pkg.),11
+2025,N109,Fabrication tools (for advanced packaging),15
+2025,N65,"Film, stack, and shape metrology tools",9
+2025,N83,Handlers and probers,15
+2025,N40,High-temperature CVD tools,5
+2025,N107,Imprint lithography,3
+2025,N63,Inspection tools (adv. pkg.),4
+2025,N51,Insulator etching tools,4
+2025,N77,Integrated assembly tools,1
+2025,N17,Ion implanters,6
+2025,N52,Ion milling tools,1
+2025,N105,KrF (DUV) lithography tools,3
+2025,N19,Lithography tools,6
+2025,N127,Lithography tools (adv. pkg.),5
+2025,N39,Low-pressure CVD tools,8
+2025,N133,Manual wire bonders,3
+2025,N123,Mask aligners,5
+2025,N29,Mask exposure systems - e-beam,3
+2025,N30,Mask exposure systems - laser beam,3
+2025,N79,Memory test tools,6
+2025,N54,Misc. dry etch tools,7
+2025,N138,Other deposition tools (non-IC),17
+2025,N75,Other interconnect tools,17
+2025,N114,Overlay metrology tools,3
+2025,N111,PVD tools (adv. pkg.),7
+2025,N76,Packaging tools,10
+2025,N12,Photomask handlers,4
+2025,N62,Photomask inspection and repair tools,4
+2025,N42,Physical vapor deposition tools,4
+2025,N38,Plasma CVD tools,8
+2025,N104,Plasma modification tools,4
+2025,N60,Process control tools,10
+2025,N64,Process monitoring tools,2
+2025,N43,Rapid thermal processing tools,7
+2025,N32,Resist processing tools,5
+2025,N122,Resist processing tools (adv. pkg.),4
+2025,N125,Single wafer spin & spray systems (adv. pkg.),5
+2025,N80,SoC test tools,6
+2025,N112,Spin-on deposition tools (adv. pkg.),1
+2025,N120,Test tools,8
+2025,N44,Tube-based diffusion and deposition tools,6
+2025,N59,Wafer and photomask handlers,7
+2025,N10,Wafer bonding and aligning tools,5
+2025,N11,Wafer handlers,7
+2025,N137,Wafer level stud bonders,4
+2025,N49,Wet etching and cleaning tools,10
+2025,N74,Wire bonding tools,6
+2025,N106,i-line lithography tools,6

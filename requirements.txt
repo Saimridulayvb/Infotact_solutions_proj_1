@@ -2,6 +2,11 @@
 pandas>=2.0.0,<3.0.0
 numpy>=1.24.0,<3.0.0
 
+# API & Web Framework
+fastapi>=0.110.0
+uvicorn>=0.29.0
+httpx>=0.27.0
+
 # Graph Database & Network Modeling
 neo4j>=5.10.0,<7.0.0
 networkx>=3.0

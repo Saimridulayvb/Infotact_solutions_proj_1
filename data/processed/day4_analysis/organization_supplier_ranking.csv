@@ -1,0 +1,283 @@
+rank,provider_id,provider_name,unique_inputs_supplied,relationship_records,years_recorded,provider_type,country,entity_class
+1,P370,Various companies,70,70,2,organization,Various countries,Aggregate category
+2,P81,Applied Materials,31,31,1,organization,USA,Named organization
+3,P105,Tokyo Electron,22,22,1,organization,JPN,Named organization
+4,P111,Lam Research,22,22,1,organization,USA,Named organization
+5,P115,NAURA,21,21,1,organization,CHN,Named organization
+6,P145,ASM Pacific,20,20,2,organization,SGP,Named organization
+7,P118,KLA,19,19,1,organization,USA,Named organization
+8,P73,SEMES,14,14,1,organization,KOR,Named organization
+9,P97,Hitachi,12,12,2,organization,JPN,Named organization
+10,P123,AMEC,9,9,1,organization,CHN,Named organization
+11,P347,Shibaura Mechatronics,9,9,1,organization,JPN,Named organization
+12,P414,Yamaha Robotics,9,9,1,organization,JPN,Named organization
+13,P88,ASML,9,9,1,organization,NLD,Named organization
+14,P112,ASM International,8,8,1,organization,NLD,Named organization
+15,P159,Canon,8,8,1,organization,JPN,Named organization
+16,P164,Kulicke & Soffa,8,8,1,organization,SGP,Named organization
+17,P106,Screen,7,7,1,organization,JPN,Named organization
+18,P116,Kokusai,7,7,1,organization,JPN,Named organization
+19,P263,Wonik,7,7,2,organization,KOR,Named organization
+20,P121,Veeco,6,6,1,organization,USA,Named organization
+21,P139,Onto Innovation,6,6,1,organization,USA,Named organization
+22,P68,SUSS MicroTec,6,6,1,organization,DEU,Named organization
+23,P113,Piotech,5,5,1,organization,CHN,Named organization
+24,P122,Grand Process,5,5,1,organization,TWN,Named organization
+25,P128,EBARA,5,5,1,organization,JPN,Named organization
+26,P156,Besi,5,5,1,organization,NLD,Named organization
+27,P175,Advantest,5,5,1,organization,JPN,Named organization
+28,P313,ACM Research,5,5,1,organization,USA,Named organization
+29,P325,Hangzhou Changchuan Technology,5,5,2,organization,CHN,Named organization
+30,P117,ULVAC,4,4,1,organization,JPN,Named organization
+31,P141,CAMTEK,4,4,1,organization,ISR,Named organization
+32,P160,Hoson,4,4,2,organization,CHN,Named organization
+33,P170,HANMI,4,4,1,organization,KOR,Named organization
+34,P289,Sumitomo,4,4,1,organization,JPN,Named organization
+35,P299,Shinko,4,4,2,organization,JPN,Named organization
+36,P317,Chroma ATE,4,4,1,organization,TWN,Named organization
+37,P67,EV Group,4,4,1,organization,AUT,Named organization
+38,P10,AMD,3,3,1,organization,USA,Named organization
+39,P148,Cohu,3,3,2,organization,USA,Named organization
+40,P158,Fasford Tech,3,3,1,organization,JPN,Named organization
+41,P176,Teradyne,3,3,1,organization,USA,Named organization
+42,P182,AccoTEST,3,3,2,organization,CHN,Named organization
+43,P260,BASF,3,3,1,organization,DEU,Named organization
+44,P291,Henkel,3,3,1,organization,DEU,Named organization
+45,P320,Eugene Technology,3,3,1,organization,KOR,Named organization
+46,P326,Hanwha Semitech,3,3,1,organization,KOR,Named organization
+47,P60,Accretech,3,3,1,organization,JPN,Named organization
+48,P71,Daifuku,3,3,1,organization,JPN,Named organization
+49,P74,Muratec,3,3,1,organization,JPN,Named organization
+50,P89,Nikon,3,3,1,organization,JPN,Named organization
+51,P9,Intel,3,3,1,organization,USA,Named organization
+52,P91,NuFlare,3,3,1,organization,JPN,Named organization
+53,P107,Kingsemi,2,2,1,organization,CHN,Named organization
+54,P119,Mattson Tech,2,2,1,organization,CHN,Named organization
+55,P124,Plasma-Therm,2,2,1,organization,USA,Named organization
+56,P126,GigaLane,2,2,1,organization,KOR,Named organization
+57,P129,Hwatsing,2,2,1,organization,CHN,Named organization
+58,P136,Rigaku,2,2,1,organization,JPN,Named organization
+59,P140,Lasertec,2,2,1,organization,JPN,Named organization
+60,P161,PROTEC,2,2,1,organization,KOR,Named organization
+61,P165,Hesse,2,2,1,organization,DEU,Named organization
+62,P171,Trinity Tech,2,2,2,organization,CHN,Named organization
+63,P177,UniTest,2,2,1,organization,KOR,Named organization
+64,P178,DI,2,2,1,organization,KOR,Named organization
+65,P185,Synopsys,2,2,1,organization,USA,Named organization
+66,P186,Cadence,2,2,1,organization,USA,Named organization
+67,P20,Achronix,2,2,1,organization,USA,Named organization
+68,P206,JSR,2,2,1,organization,JPN,Named organization
+69,P208,Shin-Etsu,2,2,1,organization,JPN,Named organization
+70,P209,Fujifilm,2,2,1,organization,JPN,Named organization
+71,P217,Nata Opto-electronic Material,2,2,1,organization,CHN,Named organization
+72,P218,JHM,2,2,1,organization,CHN,Named organization
+73,P222,DuPont,2,2,1,organization,USA,Named organization
+74,P243,Merck Group,2,2,1,organization,DEU,Named organization
+75,P248,Honeywell,2,2,1,organization,USA,Named organization
+76,P250,Linde,2,2,1,organization,DEU,Named organization
+77,P251,Praxair,2,2,1,organization,USA,Named organization
+78,P281,Kangqiang,2,2,1,organization,CHN,Named organization
+79,P290,Mitsui High-Tec,2,2,1,organization,JPN,Named organization
+80,P292,Toray,2,2,2,organization,JPN,Named organization
+81,P321,Evatec,2,2,1,organization,CHE,Named organization
+82,P322,Exicon,2,2,1,organization,KOR,Named organization
+83,P327,Hon Technologies,2,2,1,organization,TWN,Named organization
+84,P328,IMS Nanofabrication,2,2,1,organization,AUT,Named organization
+85,P332,Jusung Engineering,2,2,1,organization,KOR,Named organization
+86,P335,Musashi Engineering,2,2,1,organization,JPN,Named organization
+87,P337,Nova,2,2,1,organization,ISR,Named organization
+88,P338,Oxford Instruments,2,2,1,organization,GBR,Named organization
+89,P341,PSK,2,2,1,organization,KOR,Named organization
+90,P35,Samsung,2,2,1,organization,KOR,Named organization
+91,P353,YIKC,2,2,1,organization,KOR,Named organization
+92,P360,F&K Delvotec,2,2,1,organization,DEU,Named organization
+93,P377,TES,2,2,1,organization,KOR,Named organization
+94,P405,Aixtron,2,2,1,organization,DEU,Named organization
+95,P412,Scientech Corporation,2,2,1,organization,TWN,Named organization
+96,P413,Hirata,2,2,1,organization,JPN,Named organization
+97,P62,Disco,2,2,1,organization,JPN,Named organization
+98,P72,Rorze,2,2,1,organization,JPN,Named organization
+99,P85,CETC,2,2,1,organization,CHN,Named organization
+100,P92,JEOL,2,2,1,organization,JPN,Named organization
+101,P11,Nvidia,1,1,1,organization,USA,Named organization
+102,P12,Jingjia Micro,1,1,1,organization,CHN,Named organization
+103,P120,AP Systems,1,1,1,organization,KOR,Named organization
+104,P125,SAMCO,1,1,1,organization,JPN,Named organization
+105,P13,Loongson,1,1,1,organization,CHN,Named organization
+106,P130,KCTech,1,1,1,organization,KOR,Named organization
+107,P135,Bruker,1,1,1,organization,USA,Named organization
+108,P137,Raintree Scientific Instruments (RSIC),1,1,1,organization,CHN,Named organization
+109,P14,Zhaoxin,1,1,1,organization,CHN,Named organization
+110,P142,Keysight Tech,1,1,1,organization,USA,Named organization
+111,P143,Keithley Instruments,1,1,1,organization,USA,Named organization
+112,P146,ASTI,1,1,1,organization,SGP,Named organization
+113,P147,Koh Young Tech,1,1,1,organization,KOR,Named organization
+114,P149,MIRTEC,1,1,1,organization,KOR,Named organization
+115,P15,Phytium,1,1,1,organization,CHN,Named organization
+116,P16,Efinix,1,1,1,organization,CHN,Named organization
+117,P167,SSP,1,1,1,organization,KOR,Named organization
+118,P168,KOSES,1,1,1,organization,KOR,Named organization
+119,P169,TOWA,1,1,1,organization,JPN,Named organization
+120,P17,HiSilicon,1,1,1,organization,CHN,Named organization
+121,P179,Micro Control,1,1,1,organization,USA,Named organization
+122,P18,Lattice,1,1,1,organization,USA,Named organization
+123,P180,National Instruments,1,1,1,organization,USA,Named organization
+124,P181,TESEC,1,1,1,organization,JPN,Named organization
+125,P187,Mentor Graphics,1,1,1,organization,USA,Named organization
+126,P188,Ansys,1,1,1,organization,USA,Named organization
+127,P189,Silvaco,1,1,1,organization,USA,Named organization
+128,P19,Microchip,1,1,1,organization,USA,Named organization
+129,P190,PDF Solutions,1,1,1,organization,USA,Named organization
+130,P191,Huada Empyrean,1,1,1,organization,CHN,Named organization
+131,P192,Primarius,1,1,1,organization,CHN,Named organization
+132,P193,Xpeedic,1,1,1,organization,CHN,Named organization
+133,P194,Semitronix,1,1,1,organization,CHN,Named organization
+134,P195,Platform-da,1,1,1,organization,CHN,Named organization
+135,P196,Microscapes,1,1,1,organization,CHN,Named organization
+136,P197,Arcas-da,1,1,1,organization,CHN,Named organization
+137,P198,ARM,1,1,1,organization,GBR,Named organization
+138,P199,SST,1,1,1,organization,USA,Named organization
+139,P200,Imagination Technologies,1,1,1,organization,GBR,Named organization
+140,P201,Ceva,1,1,1,organization,USA,Named organization
+141,P202,Verisilicon,1,1,1,organization,CHN,Named organization
+142,P203,Rambus,1,1,1,organization,USA,Named organization
+143,P204,eMemory Technology,1,1,1,organization,TWN,Named organization
+144,P205,Shenzhen Newway,1,1,1,organization,CHN,Named organization
+145,P207,Tokyo Ohka Kogyo,1,1,1,organization,JPN,Named organization
+146,P21,Flex Logic,1,1,1,organization,USA,Named organization
+147,P211,Dongjin,1,1,1,organization,KOR,Named organization
+148,P213,EMD Performance Materials,1,1,1,organization,USA,Named organization
+149,P214,Inpria,1,1,1,organization,USA,Named organization
+150,P215,Ruihong,1,1,1,organization,CHN,Named organization
+151,P216,Kempur,1,1,1,organization,CHN,Named organization
+152,P219,Fujimi,1,1,1,organization,JPN,Named organization
+153,P22,Google,1,1,1,organization,USA,Named organization
+154,P220,Saint-Gobain,1,1,1,organization,FRA,Named organization
+155,P221,Versum Materials,1,1,1,organization,USA,Named organization
+156,P224,Thomas West,1,1,1,organization,USA,Named organization
+157,P225,SUMCO,1,1,1,organization,JPN,Named organization
+158,P226,GlobalWafers,1,1,1,organization,TWN,Named organization
+159,P227,Siltronic,1,1,1,organization,DEU,Named organization
+160,P228,SK Siltron,1,1,1,organization,KOR,Named organization
+161,P229,Okmetic,1,1,1,organization,CHN,Named organization
+162,P23,Cerebras,1,1,1,organization,USA,Named organization
+163,P230,JRH,1,1,1,organization,CHN,Named organization
+164,P231,Zhonghuan,1,1,1,organization,CHN,Named organization
+165,P232,Gritek,1,1,1,organization,CHN,Named organization
+166,P233,MCL,1,1,1,organization,CHN,Named organization
+167,P234,Simgui,1,1,1,organization,CHN,Named organization
+168,P236,POSHING,1,1,1,organization,CHN,Named organization
+169,P237,ZingSEMI,1,1,1,organization,CHN,Named organization
+170,P238,Dai Nippon,1,1,1,organization,JPN,Named organization
+171,P239,Photronics,1,1,1,organization,USA,Named organization
+172,P24,Tesla,1,1,1,organization,USA,Named organization
+173,P240,Toppan Photomasks,1,1,1,organization,JPN,Named organization
+174,P241,Hoya Corporation,1,1,1,organization,JPN,Named organization
+175,P242,Taiwan Mask Corporation,1,1,1,organization,TWN,Named organization
+176,P244,CMC,1,1,1,organization,USA,Named organization
+177,P245,Anji,1,1,1,organization,CHN,Named organization
+178,P246,Hubei Dinglong,1,1,1,organization,CHN,Named organization
+179,P247,JX Nippon,1,1,1,organization,JPN,Named organization
+180,P249,Tosoh SMD,1,1,1,organization,JPN,Named organization
+181,P25,Graphcore,1,1,1,organization,GBR,Named organization
+182,P252,KFMI,1,1,1,organization,CHN,Named organization
+183,P253,Grikin,1,1,1,organization,CHN,Named organization
+184,P255,Entegris,1,1,1,organization,USA,Named organization
+185,P256,Air Products,1,1,1,organization,USA,Named organization
+186,P257,Air Liquide,1,1,1,organization,FRA,Named organization
+187,P26,Cambricon,1,1,1,organization,CHN,Named organization
+188,P261,TNSC,1,1,1,organization,JPN,Named organization
+189,P262,Showa Denka,1,1,1,organization,JPN,Named organization
+190,P264,SK Materials,1,1,1,organization,KOR,Named organization
+191,P265,Haute Gas,1,1,1,organization,CHN,Named organization
+192,P266,Jinhong,1,1,1,organization,CHN,Named organization
+193,P267,PERIC,1,1,1,organization,CHN,Named organization
+194,P268,KMG Chemicals,1,1,1,organization,USA,Named organization
+195,P269,Avantor,1,1,1,organization,USA,Named organization
+196,P27,Horizon Robotics,1,1,1,organization,CHN,Named organization
+197,P270,Kanto Chemical,1,1,1,organization,JPN,Named organization
+198,P271,Runma,1,1,1,organization,CHN,Named organization
+199,P273,Sinophorus,1,1,1,organization,CHN,Named organization
+200,P274,Sinyang,1,1,1,organization,CHN,Named organization
+201,P276,Yongzhi,1,1,1,organization,CHN,Named organization
+202,P277,Heraeus,1,1,1,organization,DEU,Named organization
+203,P278,Tanaka Denshi,1,1,1,organization,JPN,Named organization
+204,P279,Nippon Micro,1,1,1,organization,JPN,Named organization
+205,P28,Intellifusion,1,1,1,organization,CHN,Named organization
+206,P280,Doublink,1,1,1,organization,CHN,Named organization
+207,P282,YesDo,1,1,1,organization,CHN,Named organization
+208,P284,Quik-Pak,1,1,1,organization,USA,Named organization
+209,P285,NGK,1,1,1,organization,JPN,Named organization
+210,P286,Alent,1,1,1,organization,GBR,Named organization
+211,P287,Kyocera,1,1,1,organization,JPN,Named organization
+212,P288,LG,1,1,1,organization,KOR,Named organization
+213,P29,Gowin,1,1,1,organization,CHN,Named organization
+214,P294,Tanaka,1,1,1,organization,JPN,Named organization
+215,P295,Zhongwei,1,1,1,organization,CHN,Named organization
+216,P296,Yixing,1,1,1,organization,CHN,Named organization
+217,P297,Ibiden,1,1,1,organization,JPN,Named organization
+218,P298,NanYa,1,1,1,organization,TWN,Named organization
+219,P30,Shenzhen Pango,1,1,1,organization,CHN,Named organization
+220,P300,Shennan Circuits,1,1,1,organization,CHN,Named organization
+221,P301,Zhuhai Yueya,1,1,1,organization,CHN,Named organization
+222,P302,AKM,1,1,1,organization,CHN,Named organization
+223,P303,Sinopaco,1,1,1,organization,CHN,Named organization
+224,P304,HHCK,1,1,1,organization,CHN,Named organization
+225,P305,Darbond,1,1,1,organization,CHN,Named organization
+226,P306,Hysol Huawei,1,1,1,organization,CHN,Named organization
+227,P308,SH Material,1,1,1,organization,JPN,Named organization
+228,P309,Ningbo Hualong,1,1,1,organization,CHN,Named organization
+229,P31,Sunway,1,1,1,organization,CHN,Named organization
+230,P310,Pureon,1,1,1,organization,USA,Named organization
+231,P314,Aehr Test Systems,1,1,1,organization,USA,Named organization
+232,P315,Aemulus,1,1,1,organization,MYS,Named organization
+233,P318,ELES Semiconductor Equipment,1,1,1,organization,ITA,Named organization
+234,P319,EO Technics,1,1,1,organization,KOR,Named organization
+235,P323,FormFactor,1,1,1,organization,USA,Named organization
+236,P324,Graco,1,1,1,organization,USA,Named organization
+237,P330,Iwashita Engineering,1,1,1,organization,JPN,Named organization
+238,P333,MingSeal,1,1,1,organization,CHN,Named organization
+239,P334,Muehlbauer,1,1,1,organization,DEU,Named organization
+240,P336,Nordson,1,1,1,organization,USA,Named organization
+241,P339,Pentamaster,1,1,1,organization,MYS,Named organization
+242,P34,TSMC,1,1,1,organization,TWN,Named organization
+243,P340,Precision Valve & Automation,1,1,1,organization,USA,Named organization
+244,P342,Semics,1,1,1,organization,KOR,Named organization
+245,P343,Semilab,1,1,1,organization,HUN,Named organization
+246,P344,Shenzhen Axxon Automation,1,1,1,organization,SWE,Named organization
+247,P345,Tensun,1,1,1,organization,CHN,Named organization
+248,P346,ShibaSoku,1,1,1,organization,JPN,Named organization
+249,P349,TechWing,1,1,1,organization,KOR,Named organization
+250,P350,Trymax,1,1,1,organization,NLD,Named organization
+251,P352,YEST,1,1,1,organization,KOR,Named organization
+252,P354,YoungTek Electronics (YTEC),1,1,1,organization,TWN,Named organization
+253,P357,Thermco Epitaxy,1,1,1,organization,GBR,Named organization
+254,P36,GlobalFoundries,1,1,1,organization,USA,Named organization
+255,P363,KES Systems,1,1,1,organization,USA,Named organization
+256,P365,STATEC,1,1,1,organization,KOR,Named organization
+257,P37,SMIC,1,1,1,organization,CHN,Named organization
+258,P372,Ushio,1,1,1,organization,JPN,Named organization
+259,P381,Shibuya Kogyo,1,1,1,organization,JPN,Named organization
+260,P382,SPEA,1,1,1,organization,ITA,Named organization
+261,P383,Genesem,1,1,1,organization,KOR,Named organization
+262,P385,Vermes,1,1,1,organization,DEU,Named organization
+263,P396,E&R Engineering,1,1,1,organization,TWN,Named organization
+264,P397,KBTEM,1,1,1,organization,BLR,Named organization
+265,P400,Park Systems,1,1,1,organization,KOR,Named organization
+266,P403,Riber,1,1,1,organization,FRA,Named organization
+267,P406,Jingsheng Electromechanical,1,1,1,organization,CHN,Named organization
+268,P407,Shenzhen Naso Tech Co.,1,1,1,organization,CHN,Named organization
+269,P409,Palomar Technologies,1,1,1,organization,USA,Named organization
+270,P410,PacTech,1,1,1,organization,JPN,Named organization
+271,P49,Amkor,1,1,1,organization,USA,Named organization
+272,P58,PVA TePla,1,1,1,organization,DEU,Named organization
+273,P61,Okamoto,1,1,1,organization,JPN,Named organization
+274,P70,SMEE,1,1,1,organization,CHN,Named organization
+275,P75,Gudeng,1,1,1,organization,TWN,Named organization
+276,P82,Nissin Ion,1,1,1,organization,JPN,Named organization
+277,P83,SMIT,1,1,1,organization,JPN,Named organization
+278,P84,Axcelis,1,1,1,organization,USA,Named organization
+279,P93,Vistec,1,1,1,organization,DEU,Named organization
+280,P94,Mycronic,1,1,1,organization,SWE,Named organization
+281,P95,Heidelberg Instruments,1,1,1,organization,DEU,Named organization
+282,P98,Zeiss,1,1,1,organization,DEU,Named organization

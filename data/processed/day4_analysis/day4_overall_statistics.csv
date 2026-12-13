@@ -1,0 +1,12 @@
+metric,value
+Total provider nodes,396
+Organization provider nodes,373
+Country provider nodes,23
+Total input nodes,126
+Total PROVIDES relationships,1279
+Organization relationship records,720
+Country relationship records,559
+Inputs with no recorded organization supplier,21
+Inputs with one identified organization supplier,6
+Inputs with multiple identified organization suppliers,99
+Providers supplying at least one input,302

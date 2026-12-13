@@ -1,0 +1,127 @@
+input_id,input_name,type,stage_name,stage_id,total_provider_entities,identified_organization_suppliers,country_level_records,organization_supplier_category
+N0,Chip design,process,Design,S1,0,0,0,No recorded organization supplier
+N6,Logic chip design,design_resource,,,7,0,7,No recorded organization supplier
+N1,Advanced CPUs,design_resource,,,8,6,2,Multiple identified organization suppliers
+N2,Discrete GPUs,design_resource,,,5,3,2,Multiple identified organization suppliers
+N3,FPGAs,design_resource,,,11,9,2,Multiple identified organization suppliers
+N4,AI ASICs,design_resource,,,11,8,3,Multiple identified organization suppliers
+N5,Memory chip design,design_resource,,,6,0,6,No recorded organization supplier
+N13,DAO chip design,design_resource,,,7,0,7,No recorded organization supplier
+N7,EDA and Core IP,process,Design,S1,0,0,0,No recorded organization supplier
+N8,Crystal growing furnaces,tool_resource,,,2,1,1,One identified organization supplier
+N9,Crystal machining tools,tool_resource,,,7,4,3,Multiple identified organization suppliers
+N10,Wafer bonding and aligning tools,tool_resource,,,11,5,6,Multiple identified organization suppliers
+N11,Wafer handlers,tool_resource,,,11,7,4,Multiple identified organization suppliers
+N12,Photomask handlers,tool_resource,,,7,4,3,Multiple identified organization suppliers
+N16,Ion implantation,process,Fabrication,S2,0,0,0,No recorded organization supplier
+N17,Ion implanters,tool_resource,,,11,6,5,Multiple identified organization suppliers
+N19,Lithography tools,tool_resource,,,15,6,9,Multiple identified organization suppliers
+N107,Imprint lithography,tool_resource,,,6,3,3,Multiple identified organization suppliers
+N20,EUV lithography tools,tool_resource,,,2,1,1,One identified organization supplier
+N21,ArF dry (DUV) lithography tools,tool_resource,,,4,2,2,Multiple identified organization suppliers
+N22,ArF immersion (DUV) lithography tools,tool_resource,,,4,2,2,Multiple identified organization suppliers
+N105,KrF (DUV) lithography tools,tool_resource,,,5,3,2,Multiple identified organization suppliers
+N106,i-line lithography tools,tool_resource,,,10,6,4,Multiple identified organization suppliers
+N25,Photolithography,process,Fabrication,S2,0,0,0,No recorded organization supplier
+N26,Wafer,material_resource,,,18,13,5,Multiple identified organization suppliers
+N28,Maskless lithography tools,tool_resource,,,0,0,0,No recorded organization supplier
+N29,Mask exposure systems - e-beam,tool_resource,,,5,3,2,Multiple identified organization suppliers
+N30,Mask exposure systems - laser beam,tool_resource,,,6,3,3,Multiple identified organization suppliers
+N108,Direct write systems,tool_resource,,,4,2,2,Multiple identified organization suppliers
+N31,Photoresists,material_resource,,,17,13,4,Multiple identified organization suppliers
+N32,Resist processing tools,tool_resource,,,11,5,6,Multiple identified organization suppliers
+N33,Photomasks,material_resource,,,16,11,5,Multiple identified organization suppliers
+N35,Deposition,process,Fabrication,S2,0,0,0,No recorded organization supplier
+N36,Deposition tools,tool_resource,,,22,11,11,Multiple identified organization suppliers
+N138,Other deposition tools (non-IC),tool_resource,,,27,17,10,Multiple identified organization suppliers
+N38,Plasma CVD tools,tool_resource,,,14,8,6,Multiple identified organization suppliers
+N39,Low-pressure CVD tools,tool_resource,,,12,8,4,Multiple identified organization suppliers
+N40,High-temperature CVD tools,tool_resource,,,10,5,5,Multiple identified organization suppliers
+N41,Atomic layer deposition tools,tool_resource,,,16,10,6,Multiple identified organization suppliers
+N42,Physical vapor deposition tools,tool_resource,,,9,4,5,Multiple identified organization suppliers
+N43,Rapid thermal processing tools,tool_resource,,,12,7,5,Multiple identified organization suppliers
+N44,Tube-based diffusion and deposition tools,tool_resource,,,12,6,6,Multiple identified organization suppliers
+N45,Electrochemical plating tools,tool_resource,,,5,3,2,Multiple identified organization suppliers
+N104,Plasma modification tools,tool_resource,,,7,4,3,Multiple identified organization suppliers
+N46,Etch and clean,process,Fabrication,S2,0,0,0,No recorded organization supplier
+N55,Etch and clean tools,tool_resource,,,20,10,10,Multiple identified organization suppliers
+N47,Chemical vapor deposition tools,tool_resource,,,17,10,7,Multiple identified organization suppliers
+N48,Dry etching and cleaning tools,tool_resource,,,16,8,8,Multiple identified organization suppliers
+N49,Wet etching and cleaning tools,tool_resource,,,18,10,8,Multiple identified organization suppliers
+N103,Dry etch tools,tool_resource,,,14,8,6,Multiple identified organization suppliers
+N50,Conductor etching tools,tool_resource,,,14,9,5,Multiple identified organization suppliers
+N51,Insulator etching tools,tool_resource,,,9,4,5,Multiple identified organization suppliers
+N54,Misc. dry etch tools,tool_resource,,,13,7,6,Multiple identified organization suppliers
+N52,Ion milling tools,tool_resource,,,2,1,1,One identified organization supplier
+N53,Dry stripping tools,tool_resource,,,16,9,7,Multiple identified organization suppliers
+N102,Dry clean tools,tool_resource,,,5,3,2,Multiple identified organization suppliers
+N57,Chemical mechanical planarization,process,Fabrication,S2,0,0,0,No recorded organization supplier
+N59,Wafer and photomask handlers,tool_resource,,,11,7,4,Multiple identified organization suppliers
+N60,Process control tools,tool_resource,,,21,10,11,Multiple identified organization suppliers
+N61,Wafer inspection tools,tool_resource,,,7,0,7,No recorded organization supplier
+N62,Photomask inspection and repair tools,tool_resource,,,9,4,5,Multiple identified organization suppliers
+N63,Inspection tools (adv. pkg.),tool_resource,,,9,4,5,Multiple identified organization suppliers
+N64,Process monitoring tools,tool_resource,,,3,2,1,Multiple identified organization suppliers
+N65,"Film, stack, and shape metrology tools",tool_resource,,,17,9,8,Multiple identified organization suppliers
+N66,Critical dimensions metrology tools,tool_resource,,,7,3,4,Multiple identified organization suppliers
+N67,Defect inspection tools,tool_resource,,,12,6,6,Multiple identified organization suppliers
+N114,Overlay metrology tools,tool_resource,,,7,3,4,Multiple identified organization suppliers
+N115,E-beam metrology tools,tool_resource,,,7,4,3,Multiple identified organization suppliers
+N116,Defect review stations,tool_resource,,,5,3,2,Multiple identified organization suppliers
+N69,Assembly and packaging,process,"Assembly, testing, and packaging (ATP)",S3,0,0,0,No recorded organization supplier
+N70,Assembly inspection tools,tool_resource,,,16,9,7,Multiple identified organization suppliers
+N71,Dicing tools,tool_resource,,,12,4,8,Multiple identified organization suppliers
+N72,Bonding tools,tool_resource,,,24,13,11,Multiple identified organization suppliers
+N73,Die attaching tools,tool_resource,,,21,12,9,Multiple identified organization suppliers
+N131,Die attaching tools for IC,tool_resource,,,20,11,9,Multiple identified organization suppliers
+N132,Die attaching tools for non-IC,tool_resource,,,15,8,7,Multiple identified organization suppliers
+N74,Wire bonding tools,tool_resource,,,13,6,7,Multiple identified organization suppliers
+N133,Manual wire bonders,tool_resource,,,6,3,3,Multiple identified organization suppliers
+N134,Auto ball bonders for IC,tool_resource,,,10,4,6,Multiple identified organization suppliers
+N135,Auto ball bonders for non-IC,tool_resource,,,9,5,4,Multiple identified organization suppliers
+N136,Automatic wedge bonders,tool_resource,,,9,4,5,Multiple identified organization suppliers
+N137,Wafer level stud bonders,tool_resource,,,7,4,3,Multiple identified organization suppliers
+N75,Other interconnect tools,tool_resource,,,26,17,9,Multiple identified organization suppliers
+N76,Packaging tools,tool_resource,,,17,10,7,Multiple identified organization suppliers
+N77,Integrated assembly tools,tool_resource,,,2,1,1,One identified organization supplier
+N78,Testing,process,"Assembly, testing, and packaging (ATP)",S3,0,0,0,No recorded organization supplier
+N79,Memory test tools,tool_resource,,,10,6,4,Multiple identified organization suppliers
+N80,SoC test tools,tool_resource,,,14,6,8,Multiple identified organization suppliers
+N81,Burn-in test tools,tool_resource,,,20,13,7,Multiple identified organization suppliers
+N82,Linear and discrete testing tools,tool_resource,,,16,10,6,Multiple identified organization suppliers
+N83,Handlers and probers,tool_resource,,,25,15,10,Multiple identified organization suppliers
+N84,Electronic design automation software,tool_resource,,,18,13,5,Multiple identified organization suppliers
+N85,Core intellectual property,material_resource,,,15,10,5,Multiple identified organization suppliers
+N86,CMP tools,tool_resource,,,9,5,4,Multiple identified organization suppliers
+N88,Deposition materials,material_resource,,,11,7,4,Multiple identified organization suppliers
+N90,CMP materials,material_resource,,,18,13,5,Multiple identified organization suppliers
+N91,Electronic gases,material_resource,,,21,15,6,Multiple identified organization suppliers
+N92,Wet chemicals,material_resource,,,13,9,4,Multiple identified organization suppliers
+N93,Lead frames,material_resource,,,11,8,3,Multiple identified organization suppliers
+N94,Bond wires,material_resource,,,9,6,3,Multiple identified organization suppliers
+N95,Ceramic packages,material_resource,,,21,15,6,Multiple identified organization suppliers
+N96,Substrates,material_resource,,,11,7,4,Multiple identified organization suppliers
+N97,Encapsulation resins,material_resource,,,8,5,3,Multiple identified organization suppliers
+N98,Die attach materials,material_resource,,,8,5,3,Multiple identified organization suppliers
+N99,Finished logic chip,ultimate_output,,,0,0,0,No recorded organization supplier
+N100,Packaging materials,material_resource,,,7,0,7,No recorded organization supplier
+N109,Fabrication tools (for advanced packaging),tool_resource,,,29,15,14,Multiple identified organization suppliers
+N101,Dry etching tools (adv. pkg.),tool_resource,,,10,7,3,Multiple identified organization suppliers
+N110,CVD tools (adv. pkg.),tool_resource,,,15,9,6,Multiple identified organization suppliers
+N111,PVD tools (adv. pkg.),tool_resource,,,14,7,7,Multiple identified organization suppliers
+N112,Spin-on deposition tools (adv. pkg.),tool_resource,,,2,1,1,One identified organization supplier
+N113,ECP tools (adv. pkg.),tool_resource,,,11,7,4,Multiple identified organization suppliers
+N122,Resist processing tools (adv. pkg.),tool_resource,,,8,4,4,Multiple identified organization suppliers
+N117,Fabrication materials,process,Fabrication,S2,0,0,0,No recorded organization supplier
+N118,Process control and handling,process,Fabrication,S2,0,0,0,No recorded organization supplier
+N119,Assembly tools,tool_resource,,,0,0,0,No recorded organization supplier
+N120,Test tools,tool_resource,,,16,8,8,Multiple identified organization suppliers
+N121,ATP materials,material_resource,,,0,0,0,No recorded organization supplier
+N123,Mask aligners,tool_resource,,,9,5,4,Multiple identified organization suppliers
+N124,CMP tools (adv. pkg.),tool_resource,,,7,4,3,Multiple identified organization suppliers
+N125,Single wafer spin & spray systems (adv. pkg.),tool_resource,,,8,5,3,Multiple identified organization suppliers
+N126,Process-specific fabrication materials,material_resource,,,0,0,0,No recorded organization supplier
+N127,Lithography tools (adv. pkg.),tool_resource,,,10,5,5,Multiple identified organization suppliers
+N128,Deposition tools (adv. pkg.),tool_resource,,,19,9,10,Multiple identified organization suppliers
+N129,Etch and clean tools (adv. pkg.),tool_resource,,,15,11,4,Multiple identified organization suppliers
+N130,Direct write systems (adv. pkg.),tool_resource,,,2,1,1,One identified organization supplier
