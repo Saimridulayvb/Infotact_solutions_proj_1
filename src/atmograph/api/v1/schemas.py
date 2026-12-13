@@ -76,3 +76,14 @@ class MLPredictionRequest(BaseModel):
     severity: int = Field(8, ge=1, le=10)
     model_type: Literal["gat", "gcn", "graphsage", "baseline_sklearn"] = "gat"
     top_k: int = Field(15, ge=1, le=50)
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(..., min_length=2, max_length=64)
+    password: str = Field(..., min_length=4, max_length=128)
+
+
+class RegisterRequest(BaseModel):
+    username: str = Field(..., min_length=3, max_length=64)
+    password: str = Field(..., min_length=6, max_length=128)
+    role: Literal["ADMIN", "ANALYST"] = "ANALYST"

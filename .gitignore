@@ -52,5 +52,8 @@ mlflow.db
 .system_generated/
 data/processed/runtime_disruptions_state.json
 data/processed/digital_twin_scenarios.json
+data/processed/runtime_users.json
+data/processed/runtime_audit_logs.json
+data/processed/runtime_alerts.json
 data/processed/ml_artifacts/
 data/processed/quarantine/

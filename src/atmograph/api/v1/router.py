@@ -9,16 +9,20 @@ from __future__ import annotations
 from collections import deque
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response, WebSocket, WebSocketDisconnect
 
 from atmograph.api.v1.dependencies import (
+    get_alert_service,
     get_analytics_service,
+    get_auth_audit_service,
     get_digital_twin_service,
     get_governance_service,
     get_graph_store,
     get_mitigation_engine,
     get_ml_pipeline,
     get_nlp_service,
+    get_rate_limiter,
+    get_report_service,
     get_resolution_service,
     get_ripple_engine,
     get_risk_engine,
@@ -27,9 +31,11 @@ from atmograph.api.v1.schemas import (
     ArticleAnalyzeRequest,
     DigitalTwinScenarioRequest,
     DisruptionVerifyRequest,
+    LoginRequest,
     ManualIngestRequest,
     MLPredictionRequest,
     Neo4jSyncRequest,
+    RegisterRequest,
     RippleSimulateRequest,
     RSSIngestRequest,
     ScenarioCompareRequest,
@@ -37,6 +43,30 @@ from atmograph.api.v1.schemas import (
 from atmograph.services.risk_engine import RiskWeights
 
 api_v1_router = APIRouter(prefix="/api/v1", tags=["AtmoGraph Intelligence v1"])
+
+
+def _require_authenticated_user(
+    authorization: Optional[str] = Header(None),
+) -> Dict[str, Any]:
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(status_code=401, detail="Missing or invalid Bearer token.")
+    token = authorization.split(" ", 1)[1].strip()
+    try:
+        return get_auth_audit_service().verify_jwt(token)
+    except PermissionError as exc:
+        raise HTTPException(status_code=401, detail=str(exc))
+
+
+def _require_admin(user: Dict[str, Any] = Depends(_require_authenticated_user)) -> Dict[str, Any]:
+    if user.get("role") != "ADMIN":
+        raise HTTPException(status_code=403, detail="Admin role privileges required.")
+    return user
+
+
+def _enforce_rate_limit(request: Request) -> None:
+    client_ip = request.client.host if request.client else "testclient"
+    if not get_rate_limiter().check(client_ip):
+        raise HTTPException(status_code=429, detail="Rate limit exceeded. Please retry shortly.")
 
 
 @api_v1_router.get("/health")
@@ -298,6 +328,21 @@ def analyze_disruption_text(req: ArticleAnalyzeRequest) -> Dict[str, Any]:
         published_at=req.published_at,
     )
     resolved_event = resolver.resolve_and_integrate_event(event, persist_to_graph=req.persist_to_graph)
+    if req.persist_to_graph and resolved_event["severity"]["level"] in {"HIGH", "CRITICAL"}:
+        get_alert_service().emit_alert(
+            category="DISRUPTION_DETECTED",
+            severity=resolved_event["severity"]["level"],
+            title=f"{resolved_event['event_type']}: {resolved_event['title'][:80]}",
+            message=f"Detected {resolved_event['severity']['level']} disruption affecting {len(resolved_event['affected_company_ids'])} providers.",
+            entity_id=resolved_event["affected_company_ids"][0] if resolved_event["affected_company_ids"] else None,
+            metadata={"event_id": resolved_event["event_id"]},
+        )
+    get_auth_audit_service().log_event(
+        actor="api_user",
+        action="NLP_ANALYZE",
+        resource=f"disruption:{resolved_event['event_id']}",
+        details={"severity": resolved_event["severity"]["level"]},
+    )
     return {"status": "success", "event": resolved_event}
 
 
@@ -491,7 +536,7 @@ def create_twin_snapshot(label: str = Query("Manual Baseline Snapshot")) -> Dict
 @api_v1_router.post("/digital-twin/scenarios")
 def run_digital_twin_scenario(req: DigitalTwinScenarioRequest) -> Dict[str, Any]:
     try:
-        return get_digital_twin_service().run_scenario(
+        res = get_digital_twin_service().run_scenario(
             scenario_name=req.scenario_name,
             target_type=req.target_type,
             target_id=req.target_id,
@@ -502,6 +547,21 @@ def run_digital_twin_scenario(req: DigitalTwinScenarioRequest) -> Dict[str, Any]
             max_depth=req.max_depth,
             decay_factor=req.decay_factor,
         )
+        get_alert_service().emit_alert(
+            category="SCENARIO_COMPLETED",
+            severity="MODERATE" if req.severity < 8 else "HIGH",
+            title=f"Simulation Complete: {req.scenario_name}",
+            message=f"Target {req.target_type}:{req.target_id} impacted {res['ripple_results']['summary']['total_affected_inputs']} inputs (simulated).",
+            entity_id=req.target_id,
+            metadata={"scenario_id": res["scenario_id"], "is_simulated": True},
+        )
+        get_auth_audit_service().log_event(
+            actor="api_user",
+            action="DIGITAL_TWIN_SCENARIO",
+            resource=f"scenario:{res['scenario_id']}",
+            details={"target": f"{req.target_type}:{req.target_id}", "severity": req.severity},
+        )
+        return res
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
     except ValueError as exc:
@@ -546,5 +606,106 @@ def predict_experimental_risk(req: MLPredictionRequest) -> Dict[str, Any]:
         )
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+# ==============================================================================
+# PHASE D: AUTHENTICATION, RBAC, AUDIT LOGS, ALERTS & REPORTS
+# ==============================================================================
+
+
+@api_v1_router.post("/auth/login")
+def auth_login(req: LoginRequest, request: Request) -> Dict[str, Any]:
+    _enforce_rate_limit(request)
+    try:
+        return get_auth_audit_service().authenticate(req.username, req.password)
+    except PermissionError as exc:
+        raise HTTPException(status_code=401, detail=str(exc))
+
+
+@api_v1_router.post("/auth/register")
+def auth_register(req: RegisterRequest, authorization: Optional[str] = Header(None)) -> Dict[str, Any]:
+    auth_svc = get_auth_audit_service()
+    if req.role == "ADMIN":
+        caller = _require_authenticated_user(authorization)
+        _require_admin(caller)
+    try:
+        return auth_svc.register_user(req.username, req.password, req.role)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@api_v1_router.get("/auth/me")
+def auth_current_user(user: Dict[str, Any] = Depends(_require_authenticated_user)) -> Dict[str, Any]:
+    return {"username": user.get("sub"), "role": user.get("role")}
+
+
+@api_v1_router.get("/auth/users")
+def auth_list_users(_: Dict[str, Any] = Depends(_require_admin)) -> Dict[str, Any]:
+    users = get_auth_audit_service().list_users_safe()
+    return {"total": len(users), "items": users}
+
+
+@api_v1_router.get("/audit/logs")
+def get_audit_logs(
+    limit: int = Query(50, ge=1, le=200),
+    _: Dict[str, Any] = Depends(_require_admin),
+) -> Dict[str, Any]:
+    logs = list(reversed(get_auth_audit_service().audit_logs))[:limit]
+    return {"total": len(logs), "items": logs}
+
+
+@api_v1_router.get("/alerts")
+def list_alerts(unread_only: bool = Query(False)) -> Dict[str, Any]:
+    return get_alert_service().list_alerts(unread_only=unread_only)
+
+
+@api_v1_router.patch("/alerts/{alert_id}/read")
+def mark_alert_read(alert_id: str) -> Dict[str, Any]:
+    updated = get_alert_service().mark_read(alert_id=alert_id)
+    if updated is None:
+        raise HTTPException(status_code=404, detail=f"Alert '{alert_id}' not found.")
+    return {"status": "success", "alert": updated}
+
+
+@api_v1_router.post("/alerts/mark-all-read")
+def mark_all_alerts_read() -> Dict[str, Any]:
+    changed = get_alert_service().mark_all_read()
+    return {"status": "success", "marked_count": changed}
+
+
+@api_v1_router.websocket("/ws/alerts")
+async def alerts_websocket(websocket: WebSocket) -> None:
+    svc = get_alert_service()
+    await svc.connect(websocket)
+    try:
+        await websocket.send_json({"type": "ALERT_SNAPSHOT", **svc.list_alerts()})
+        while True:
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        svc.disconnect(websocket)
+
+
+@api_v1_router.get("/reports/export")
+def export_report(
+    report_type: str = Query("executive", pattern="^(executive|supplier_risk|disruption|analytics|scenario)$"),
+    format: str = Query("json", pattern="^(pdf|xlsx|csv|json)$"),
+) -> Response:
+    try:
+        content, media_type, filename = get_report_service().export_report(
+            report_type=report_type, fmt=format
+        )
+        get_auth_audit_service().log_event(
+            actor="api_user",
+            action="REPORT_EXPORT",
+            resource=f"report:{report_type}:{format}",
+            details={"filename": filename, "bytes": len(content)},
+        )
+        return Response(
+            content=content,
+            media_type=media_type,
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))

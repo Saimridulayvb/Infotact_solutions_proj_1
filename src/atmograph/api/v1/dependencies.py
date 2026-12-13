@@ -7,6 +7,8 @@ from pathlib import Path
 from typing import Optional
 
 from atmograph.ml.pipeline import GraphMLPipeline
+from atmograph.services.alert_service import AlertService
+from atmograph.services.auth_service import AuthAndAuditService, SlidingWindowRateLimiter
 from atmograph.services.data_governance import DataGovernanceService
 from atmograph.services.digital_twin import DigitalTwinService
 from atmograph.services.entity_resolution import EntityResolutionService
@@ -14,6 +16,7 @@ from atmograph.services.graph_analytics_service import GraphAnalyticsService
 from atmograph.services.graph_store import GraphStore
 from atmograph.services.mitigation_engine import MitigationEngine
 from atmograph.services.nlp_service import NLPDisruptionService
+from atmograph.services.report_service import ReportService
 from atmograph.services.ripple_engine import RippleEffectEngine
 from atmograph.services.risk_engine import RiskAssessmentEngine
 
@@ -84,9 +87,38 @@ def get_ml_pipeline() -> GraphMLPipeline:
     )
 
 
+@lru_cache(maxsize=1)
+def get_auth_audit_service() -> AuthAndAuditService:
+    return AuthAndAuditService()
+
+
+@lru_cache(maxsize=1)
+def get_alert_service() -> AlertService:
+    return AlertService()
+
+
+@lru_cache(maxsize=1)
+def get_report_service() -> ReportService:
+    return ReportService(
+        get_graph_store(),
+        get_analytics_service(),
+        get_risk_engine(),
+        get_digital_twin_service(),
+    )
+
+
+@lru_cache(maxsize=1)
+def get_rate_limiter() -> SlidingWindowRateLimiter:
+    return SlidingWindowRateLimiter(max_requests=200, window_seconds=60)
+
+
 def clear_service_caches() -> None:
     """Clear cached service singletons (used by isolated integration tests)."""
     for fn in (
+        get_rate_limiter,
+        get_report_service,
+        get_alert_service,
+        get_auth_audit_service,
         get_ml_pipeline,
         get_digital_twin_service,
         get_mitigation_engine,
