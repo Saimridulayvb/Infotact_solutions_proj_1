@@ -51,4 +51,6 @@ desktop.ini
 mlflow.db
 .system_generated/
 data/processed/runtime_disruptions_state.json
+data/processed/digital_twin_scenarios.json
+data/processed/ml_artifacts/
 data/processed/quarantine/
