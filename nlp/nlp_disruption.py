@@ -2,6 +2,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 import argparse
+import csv
 import hashlib
 import json
 import unicodedata
@@ -377,13 +378,40 @@ def save_report_json(report, output_path):
     return str(target)
 
 
+def save_events_csv(events, csv_path):
+    """Exports structured disruption events to a flat CSV file for spreadsheet/BI inspection."""
+    target = Path(csv_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        "id", "title", "source", "event_types", "affected_sectors",
+        "organizations", "locations", "severity_score", "severity_level"
+    ]
+    with target.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for evt in events:
+            writer.writerow({
+                "id": evt["id"],
+                "title": evt["title"],
+                "source": evt["source"],
+                "event_types": "; ".join(evt["event_types"]),
+                "affected_sectors": "; ".join(evt.get("affected_sectors", [])),
+                "organizations": "; ".join(evt["organizations"]),
+                "locations": "; ".join(evt["locations"]),
+                "severity_score": evt["severity"]["score"],
+                "severity_level": evt["severity"]["level"],
+            })
+    return str(target)
+
+
 def parse_cli_args(argv=None):
-    """Parses and validates command-line options for queries, limit, severity, and output path."""
+    """Parses and validates command-line options for queries, limit, severity, and output paths."""
     parser = argparse.ArgumentParser(description="Supply Chain Disruption NLP Monitoring Engine")
     parser.add_argument("--query", action="append", default=None, help="Custom search query (repeatable)")
     parser.add_argument("--limit", type=int, default=5, help="Maximum number of headlines to analyze")
     parser.add_argument("--min-severity", choices=["LOW", "MEDIUM", "HIGH"], default=None, help="Filter minimum severity")
     parser.add_argument("--output", type=str, default="nlp/sample_output.json", help="Output JSON file path")
+    parser.add_argument("--csv-output", type=str, default=None, help="Optional CSV export file path")
     args = parser.parse_args(argv)
 
     if args.limit < 1 or args.limit > 50:
@@ -398,3 +426,5 @@ if __name__ == "__main__":
     report = get_disruption_report(queries=cli_args.query, limit=cli_args.limit, min_severity=cli_args.min_severity)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     save_report_json(report, cli_args.output)
+    if cli_args.csv_output:
+        save_events_csv(report["events"], cli_args.csv_output)
