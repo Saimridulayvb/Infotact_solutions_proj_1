@@ -7,6 +7,7 @@ import os
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Literal
 
@@ -64,6 +65,22 @@ app = FastAPI(
         "Impact Analysis with Neo4j Integration"
     ),
     version="2.0.0"
+)
+
+
+# ============================================================
+# 3A. CORS CONFIGURATION FOR REACT FRONTEND
+# ============================================================
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -563,7 +580,86 @@ def neo4j_schema():
 
 
 # ============================================================
-# 16. SHUTDOWN DATABASE CONNECTION
+# 16. NEO4J GRAPH DATA FOR SUPPLY CHAIN EXPLORER
+# ============================================================
+
+@app.get("/neo4j/graph")
+def neo4j_graph(limit: int = 100):
+
+    if limit < 1 or limit > 500:
+        raise HTTPException(
+            status_code=400,
+            detail="Limit must be between 1 and 500."
+        )
+
+    try:
+
+        driver = get_neo4j_driver()
+
+        nodes = {}
+        edges = []
+
+        with driver.session(
+            database=NEO4J_DATABASE
+        ) as session:
+
+            result = session.run("""
+                MATCH (source)-[r]->(target)
+                RETURN
+                    elementId(source) AS source_id,
+                    labels(source) AS source_labels,
+                    properties(source) AS source_properties,
+                    elementId(target) AS target_id,
+                    labels(target) AS target_labels,
+                    properties(target) AS target_properties,
+                    elementId(r) AS relationship_id,
+                    type(r) AS relationship_type
+                LIMIT $limit
+            """, limit=limit)
+
+            for record in result:
+
+                source_id = record["source_id"]
+                target_id = record["target_id"]
+
+                nodes[source_id] = {
+                    "id": source_id,
+                    "labels": record["source_labels"],
+                    "properties": record["source_properties"]
+                }
+
+                nodes[target_id] = {
+                    "id": target_id,
+                    "labels": record["target_labels"],
+                    "properties": record["target_properties"]
+                }
+
+                edges.append({
+                    "id": record["relationship_id"],
+                    "source": source_id,
+                    "target": target_id,
+                    "type": record["relationship_type"]
+                })
+
+        return {
+            "status": "success",
+            "database": NEO4J_DATABASE,
+            "total_nodes_returned": len(nodes),
+            "total_relationships_returned": len(edges),
+            "nodes": list(nodes.values()),
+            "edges": edges
+        }
+
+    except Exception as error:
+
+        raise HTTPException(
+            status_code=500,
+            detail=f"Graph retrieval failed: {str(error)}"
+        )
+
+
+# ============================================================
+# 17. SHUTDOWN DATABASE CONNECTION
 # ============================================================
 
 @app.on_event("shutdown")
